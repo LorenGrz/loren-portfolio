@@ -697,6 +697,37 @@ a:focus-visible .link-draw {
   transform-origin: left;
 }
 
+/* Featured chapters below lg (stacked cards): a calmer picture ratio, more air
+   between projects and 44px link targets. Desktop rules above stay untouched. */
+@media (max-width: 1023px) {
+  .chapters-steps {
+    gap: 2.5rem;
+  }
+
+  .chapter-inline-visual {
+    aspect-ratio: 3 / 2;
+  }
+
+  .chapter-body {
+    gap: 0.875rem;
+    padding: 1.25rem 1.25rem 1rem;
+  }
+
+  .chapter-body .link-arrow {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .chapter-inline-visual {
+    aspect-ratio: 2 / 1;
+  }
+
+  .chapter-body {
+    padding: 1.75rem 1.75rem 1.25rem;
+  }
+}
+
 /* ── Other projects: index list (project-index.tsx) ──
    Base (phones, no JS): rows with a thumbnail, every link and note shown.
    Phones with JS: a tap on a row opens the bottom sheet, so the row drops its
