@@ -148,7 +148,6 @@ export const seedProjects = [
       "AWS SAM",
       "Next.js",
     ],
-    githubUrl: "https://github.com/LorenGrz/Prioria",
     liveUrl: "https://lorengrz.github.io/landing-prioria/",
     status: "in_progress",
     featured: true, // destacado en el CV

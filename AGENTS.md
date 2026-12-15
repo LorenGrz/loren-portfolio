@@ -108,14 +108,22 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   de Geist. JetBrains Mono se mantiene para código/tags.
 - Navbar (`site-header.tsx`): ya no muestra el nombre ni ningún monograma —
   solo la píldora de links (izquierda, visible desde `lg`) con indicador que
-  se desliza según la sección visible (scrollspy con `IntersectionObserver`),
+  se desliza según la sección visible (scrollspy recalculado en cada scroll:
+  la última sección cuyo tope pasó el 40% del viewport, o la última al fondo
+  de la página; tras un click gana el link clickeado hasta `scrollend`. Antes
+  era un `IntersectionObserver` que se desincronizaba al volver de Contacto),
   y el botón "CV" a la derecha (`ml-auto`, sin `justify-between`: con un solo
   hijo visible en mobile ese `justify-between` lo mandaba a la izquierda).
   El toggle mobile/pill es a `lg` (1024px), no `md` — a 768-1024 la píldora
   con 5 links + CV quedaba apretada. Menú mobile a pantalla completa con el
   mismo `open`/Escape de antes; los links de redes del menú mobile reusan la
   clase `.contact-link` (vía `src/lib/contact-links.ts`, compartido con la
-  sección Contacto) en vez de texto plano.
+  sección Contacto) en vez de texto plano. El menú mobile y el modal del CV
+  bloquean el scroll de fondo (`html:has(...)` en `globals.css`).
+- Modal del CV (`cv-download-modal.tsx`, 2026-12-15): `<dialog>` nativo con
+  `showModal()` (foco atrapado, Escape y foco de vuelta al botón los da el
+  navegador); entrada y salida en CSS (`.cv-dialog`, `@starting-style`). Cada
+  idioma tiene "Abrir" (pestaña nueva) y descargar (`download`).
 - Hero: sin imagen de fondo. Desde 2026-10-30 (refinamiento con
   `frontend-design`) el fondo es un SVG `HeroGraph` (`hero-graph.tsx`):
   un grafo de ramas git (feat/fix/refactor que vuelven a master con merges

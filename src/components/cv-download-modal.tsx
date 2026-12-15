@@ -1,98 +1,84 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
-import { createPortal } from "react-dom"
-
-type Phase = "closed" | "open" | "closing"
+import { useId, useRef } from "react"
 
 interface Props {
   variant?: "nav" | "hero"
 }
 
+const versions = [
+  { code: "ES", label: "Español", file: "/Lorenzo-Graizzaro-CV-ES.pdf" },
+  { code: "EN", label: "English", file: "/Lorenzo-Graizzaro-CV-EN.pdf" },
+] as const
+
+/**
+ * CV picker on a native <dialog>: showModal() gives the top layer, the focus trap,
+ * Escape and focus return to the trigger; enter/exit transitions are CSS (.cv-dialog).
+ */
 export function CVDownloadModal({ variant = "hero" }: Props) {
-  const [phase, setPhase] = useState<Phase>("closed")
-  const [mounted, setMounted] = useState(false)
-
-  const handleOpen = useCallback(() => setPhase("open"), [])
-  const handleClose = useCallback(() => {
-    setPhase("closing")
-    setTimeout(() => setPhase("closed"), 200)
-  }, [])
-
-  useEffect(() => {
-    // Client-only flag so the portal can target document.body after hydration.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true)
-  }, [])
-
-  useEffect(() => {
-    if (phase !== "open") return
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && handleClose()
-    document.addEventListener("keydown", onKey)
-    return () => document.removeEventListener("keydown", onKey)
-  }, [phase, handleClose])
-
-  const modal = (
-    <div
-      className={`fixed inset-0 z-[200] flex items-center justify-center p-4 ${phase === "closing" ? "modal-leaving" : "modal-entering"}`}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Ver CV"
-    >
-      <div className="modal-backdrop absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={handleClose} />
-      <div className="modal-card relative w-full max-w-xs rounded-2xl border border-outline-variant bg-surface p-6 shadow-2xl">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-base font-semibold text-on-surface">Ver CV</h2>
-          <button
-            aria-label="Cerrar"
-            className="text-on-surface-variant transition hover:text-on-surface"
-            onClick={handleClose}
-          >
-            <span className="material-symbols-outlined text-xl leading-none">close</span>
-          </button>
-        </div>
-        <p className="mb-4 text-sm text-on-surface-variant">Se abre en una pestaña nueva</p>
-        <div className="flex flex-col gap-3">
-          <a
-            className="flex items-center gap-3 rounded-lg border border-outline-variant bg-surface-variant px-4 py-3 text-sm font-semibold text-on-surface transition hover:border-primary hover:text-primary"
-            href="/Lorenzo-Graizzaro-CV-ES.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={handleClose}
-          >
-            <span className="material-symbols-outlined text-base leading-none">open_in_new</span>
-            Español
-          </a>
-          <a
-            className="flex items-center gap-3 rounded-lg border border-outline-variant bg-surface-variant px-4 py-3 text-sm font-semibold text-on-surface transition hover:border-primary hover:text-primary"
-            href="/Lorenzo-Graizzaro-CV-EN.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={handleClose}
-          >
-            <span className="material-symbols-outlined text-base leading-none">open_in_new</span>
-            English
-          </a>
-        </div>
-      </div>
-    </div>
-  )
+  const dialog = useRef<HTMLDialogElement>(null)
+  const titleId = useId()
+  const close = () => dialog.current?.close()
 
   return (
     <>
-      {variant === "nav" ? (
-        <button className="nav-cv-link cursor-pointer" onClick={handleOpen}>
-          <span className="material-symbols-outlined text-base leading-none">description</span>
-          CV
-        </button>
-      ) : (
-        <button className="button-secondary cursor-pointer gap-2" onClick={handleOpen}>
-          <span className="material-symbols-outlined text-base leading-none">description</span>
-          Ver CV
-        </button>
-      )}
+      <button
+        aria-haspopup="dialog"
+        className={variant === "nav" ? "nav-cv-link cursor-pointer" : "button-secondary cursor-pointer"}
+        onClick={() => dialog.current?.showModal()}
+        type="button"
+      >
+        <span className="material-symbols-outlined text-base leading-none">description</span>
+        {variant === "nav" ? "CV" : "Ver CV"}
+      </button>
 
-      {mounted && phase !== "closed" && createPortal(modal, document.body)}
+      <dialog
+        aria-labelledby={titleId}
+        className="cv-dialog"
+        // A click on the backdrop lands on the <dialog> itself, never on its inner panel.
+        onClick={(e) => e.target === e.currentTarget && close()}
+        ref={dialog}
+      >
+        <div className="cv-dialog-panel">
+          <div className="flex items-start gap-4">
+            <span className="cv-dialog-icon" aria-hidden>
+              <span className="material-symbols-outlined">description</span>
+            </span>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-lg font-semibold text-on-surface" id={titleId}>
+                Curriculum
+              </h2>
+              <p className="mt-1 text-sm text-on-surface-variant">Elegí el idioma: lo abrís en una pestaña nueva o lo descargás.</p>
+            </div>
+            <button aria-label="Cerrar" className="cv-dialog-close" onClick={close} type="button">
+              <span className="material-symbols-outlined text-xl leading-none">close</span>
+            </button>
+          </div>
+
+          <ul className="mt-6 flex flex-col gap-2">
+            {versions.map((v) => (
+              <li className="cv-option" key={v.code}>
+                <span className="cv-option-code">{v.code}</span>
+                <span className="flex-1 font-semibold text-on-surface">{v.label}</span>
+                <a
+                  aria-label={`Abrir CV en ${v.label}`}
+                  className="cv-action"
+                  href={v.file}
+                  onClick={close}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <span className="material-symbols-outlined text-lg leading-none">open_in_new</span>
+                  <span className="hidden sm:inline">Abrir</span>
+                </a>
+                <a aria-label={`Descargar CV en ${v.label}`} className="cv-action cv-action-primary" download href={v.file} onClick={close}>
+                  <span className="material-symbols-outlined text-lg leading-none">download</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </dialog>
     </>
   )
 }
