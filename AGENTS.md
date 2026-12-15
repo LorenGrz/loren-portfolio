@@ -47,7 +47,11 @@ client-side sobre HTML/JS estáticos.
   `src/lib/projects/seed-projects.ts`. Para agregar uno: sumar una entrada ahí
   y pushear a `master`. No hay carga dinámica ni base de datos real en runtime.
 - Imágenes: `ContentCreator` y `HumanDetector` usan capturas reales en
-  `public/`; el resto usa Unsplash (dominio permitido en `next.config.ts`).
+  `public/` y Disfrazate su portada (`public/disfrazate-cover.jpg`); los 3
+  juegos (Anotador de truco, ImpostorGame, MecanografiaGame) usan fotos de
+  stock temáticas de Wikimedia Commons (CC0, buscadas con `photos.mjs search`
+  de taste) en `public/<id>-cover.jpg`, 1200px de ancho; el resto usa
+  Unsplash (dominio permitido en `next.config.ts`).
   `images: []` en un proyecto cae a un placeholder con el nombre.
 
 ## CV / Resume
@@ -151,9 +155,9 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
     Experiencia (`experience-timeline.tsx`, línea naranja que crece con el
     scroll y enciende cada puesto).
   - Capa hover/press con los tokens de taste (`--ease`, `--ease-enter`,
-    `--ease-io` en `:root`): botones suben 1px y se hunden al click, cards
-    `.card-lift` suben 2px, imágenes `.zoom-img` 1.03, `.link-draw` dibuja
-    el subrayado. Solo con `(hover: hover) and (pointer: fine)`.
+    `--ease-io` en `:root`): botones suben 1px y se hunden al click,
+    imágenes `.zoom-img` 1.03, `.link-draw` dibuja el subrayado. Solo con
+    `(hover: hover) and (pointer: fine)`.
   - Nav: el indicador de la píldora es un `layoutId` de motion (dentro de
     `MotionConfig reducedMotion="user"`), y el header suma un fondo
     degradado con blur al scrollear (`data-scrolled`).
@@ -169,13 +173,30 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   a mitad de pantalla (`useScroll`), con barra de progreso, mientras los
   textos scrollean nativo; el resto se atenúa. El cambio de imagen es CSS
   (`.chapter-frame-item[data-active]`), sin `opacity:0` en línea. En mobile
-  los capítulos se apilan como cards con su propia imagen; en desktop sin JS
-  o con `prefers-reduced-motion`, cards partidas imagen | texto. El modo
-  fijado vive en CSS bajo `html.js` + `(prefers-reduced-motion:
+  los capítulos se apilan como cards con su propia imagen (bajo `lg`: foto
+  3:2 en celular y 2:1 en tablet, 2.5rem entre proyectos, links de 44px);
+  en desktop sin JS o con `prefers-reduced-motion`, cards partidas imagen |
+  texto. El modo fijado vive en CSS bajo `html.js` + `(prefers-reduced-motion:
   no-preference)` (no en utilities `lg:`) para que los fallbacks no hereden
-  esos estilos. El resto de proyectos quedó abajo en la grilla con
-  paginación "ver más"; las cards nuevas entran con `.card-enter`.
-  `Project.featured` refleja "está en el CV".
+  esos estilos. `Project.featured` refleja "está en el CV".
+- Otros proyectos (`project-index.tsx`, 2026-12-15, reemplaza a la grilla de
+  cards con "ver más"): una lista índice con todos los no destacados, del más
+  nuevo al más viejo, una fila por proyecto (título, resumen de una línea
+  cortado, 3 chips de stack, año y `StatusPill` si está en progreso). Desde
+  `lg` con JS, un panel sticky a la derecha (`.pindex-frame`) muestra la
+  imagen de la fila bajo el mouse o el foco del teclado, con crossfade CSS
+  (`.pindex-frame-item[data-active]`), arranca en la primera; esa fila
+  revela sus links y su `repositoryNote`, y un fondo `layoutId` de motion
+  viaja entre filas. El hover solo cuenta con puntero fino (`pointerType`
+  mouse). Bajo `lg`, cada fila lleva una miniatura y al tocarla se abre una
+  hoja inferior (`.project-sheet`, `<dialog>` nativo con `showModal()` como
+  el del CV: foto grande, título, resumen completo, stack, nota y links); se
+  cierra deslizando hacia abajo (drag de motion sobre la foto), con Escape,
+  tocando el fondo o con el botón, y bloquea el scroll con `html:has(...)`.
+  En desktop, click en una fila abre la misma hoja como panel centrado. Sin
+  JS no hay panel ni hoja y cada fila muestra sus links y nota; con
+  `prefers-reduced-motion`, crossfade, hoja e indicador quedan quietos.
+  Ninguna fila entra por scroll: solo el bloque entero usa `Reveal`.
 - Skills: mantiene la organización en categorías (no bento); cada tecnología
   es un tile `.skill-tile` con su logo real a color (SVG CC0 locales en
   `public/icons/`, bajados con `icons.mjs` de taste-skill; procedencia en
