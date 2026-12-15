@@ -1,12 +1,9 @@
 "use client"
 
-import { useState } from "react"
 import { seedProjects } from "@/lib/projects/seed-projects"
 import { FeaturedChapters } from "@/components/featured-chapters"
-import { ProjectLinks, ProjectVisual, StackChips, StatusPill } from "@/components/project-parts"
+import { ProjectIndex } from "@/components/project-index"
 import { Reveal } from "@/components/motion/reveal"
-
-const PAGE_SIZE = 3
 
 // Featured = the projects that also appear in the CV, kept in the CV's own
 // order (public/resume.json) so both documents tell the same story about
@@ -20,13 +17,6 @@ const otherProjects = [...seedProjects.filter((p) => !p.featured)].sort(
 )
 
 export function ProjectsSection() {
-  const [page, setPage] = useState(1)
-
-  const visible = otherProjects.slice(0, page * PAGE_SIZE)
-  const hasMore = visible.length < otherProjects.length
-
-  const showMore = () => setPage((p) => p + 1)
-
   return (
     <section className="bg-surface-container-low py-section" id="projects">
       <div className="mx-auto max-w-container px-page">
@@ -41,45 +31,7 @@ export function ProjectsSection() {
       {otherProjects.length > 0 && (
         <Reveal className="mx-auto mt-16 max-w-container px-page">
           <h3 className="mb-6 text-xl font-semibold">Otros proyectos</h3>
-          <div className="grid gap-6 lg:grid-cols-3">
-            {visible.map((project, i) => (
-                <article
-                  className={`card-outline card-lift flex flex-col overflow-hidden rounded-xl ${i >= PAGE_SIZE ? "card-enter" : ""}`}
-                  key={project.id}
-                >
-                  <div className="relative h-48 overflow-hidden border-b border-outline-variant bg-surface-variant">
-                    <ProjectVisual imgClassName="zoom-img" project={project} sizes="(min-width: 1024px) 360px, 100vw" />
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-start justify-between gap-3">
-                      <h4 className="min-w-0 text-xl font-semibold">{project.title}</h4>
-                      <StatusPill className="shrink-0 px-2" status={project.status} />
-                    </div>
-                    <p className="mt-3 min-h-20 text-sm leading-6 text-on-surface-variant">{project.summary}</p>
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      <StackChips chipClassName="bg-background px-2" stack={project.stack} />
-                    </div>
-                    {project.repositoryNote ? (
-                      <p className="mt-4 text-xs leading-5 text-on-surface-variant">{project.repositoryNote}</p>
-                    ) : null}
-                    <div className="mt-auto flex gap-4 pt-6">
-                      <ProjectLinks project={project} />
-                    </div>
-                  </div>
-                </article>
-            ))}
-          </div>
-
-          {hasMore && (
-            <div className="mt-10 flex justify-center">
-              <button className="button-secondary" onClick={showMore}>
-                {(() => {
-                  const n = Math.min(PAGE_SIZE, otherProjects.length - visible.length)
-                  return `Ver ${n} ${n === 1 ? "proyecto" : "proyectos"} más`
-                })()}
-              </button>
-            </div>
-          )}
+          <ProjectIndex projects={otherProjects} />
         </Reveal>
       )}
     </section>

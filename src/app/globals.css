@@ -54,8 +54,9 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* The CV dialog and the mobile menu hold the page still behind them. */
-html:has(.cv-dialog[open]) {
+/* The CV dialog, the project sheet and the mobile menu hold the page still behind them. */
+html:has(.cv-dialog[open]),
+html:has(.project-sheet[open]) {
   overflow: hidden;
 }
 
@@ -426,7 +427,7 @@ html:not(.js) .terminal-toggle {
   from { opacity: 0; transform: translateY(3px); }
 }
 
-/* ── Cards and the hover layer (taste-skill numbers): a card lifts 2px, a
+/* ── Cards and the hover layer (taste-skill numbers): a card's border darkens, a
    picture zooms 1.03 inside its frame, buttons step 1px up and press down,
    underlines draw. Moves only for a fine pointer; nothing tilts or glows. ── */
 .card-outline {
@@ -478,10 +479,6 @@ a:focus-visible .link-draw {
     transform: translateY(-1px);
   }
 
-  .card-lift:hover {
-    transform: translateY(-2px);
-  }
-
   .button-primary:hover .button-arrow {
     transform: translateY(2px);
   }
@@ -490,7 +487,6 @@ a:focus-visible .link-draw {
     background-size: 100% 1px;
   }
 
-  .card-lift:hover .zoom-img,
   :hover > .zoom-img {
     transform: scale(1.03);
   }
@@ -502,14 +498,6 @@ a:focus-visible .link-draw {
 .nav-cv-link:active {
   transform: translateY(1px) scale(0.985);
   transition-duration: 90ms;
-}
-
-.card-enter {
-  animation: card-enter 500ms var(--ease-enter) both;
-}
-
-@keyframes card-enter {
-  from { opacity: 0; transform: translateY(12px); }
 }
 
 /* ── Skills: real logos in small tiles ── */
@@ -707,6 +695,188 @@ a:focus-visible .link-draw {
   height: 100%;
   background: var(--primary);
   transform-origin: left;
+}
+
+/* ── Other projects: index list (project-index.tsx) ──
+   Base (phones, no JS): rows with a thumbnail, every link and note shown.
+   Phones with JS: a tap on a row opens the bottom sheet, so the row drops its
+   links and note. From lg with JS: a sticky picture panel beside the list shows
+   the active row (pointer or focus), which reveals its links and note. */
+.pindex-list {
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.pindex-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 1rem 0.25rem;
+  border-top: 1px solid var(--outline-variant);
+  transition: background-color 150ms var(--ease);
+}
+
+.pindex-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--outline-variant);
+  border-radius: 0.625rem;
+  background: var(--surface-variant);
+}
+
+/* The title's button covers the whole row, so a tap anywhere opens the sheet;
+   the links sit above that layer. */
+.pindex-trigger {
+  cursor: pointer;
+  text-align: left;
+}
+
+.pindex-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.pindex-year {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+.pindex-summary {
+  margin-top: 0.25rem;
+  overflow: hidden;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  color: var(--on-surface-variant);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pindex-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.pindex-links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 1.25rem;
+}
+
+.pindex-note {
+  margin-top: 0.5rem;
+  overflow: hidden;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  color: var(--on-surface-variant);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pindex-indicator,
+.pindex-preview {
+  display: none;
+}
+
+/* Phones with JS: the sheet carries the links and the note. */
+@media (max-width: 1023px) {
+  html.js .pindex-links,
+  html.js .pindex-note {
+    display: none;
+  }
+
+  .pindex-row:active {
+    background: var(--surface);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pindex-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.25rem 1.25rem;
+  }
+
+  .pindex-thumb {
+    display: none;
+  }
+}
+
+/* Desktop with JS: list and sticky panel side by side. */
+@media (min-width: 1024px) {
+  html.js .pindex {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  html.js .pindex-preview {
+    display: block;
+  }
+
+  html.js .pindex-indicator {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 0.875rem;
+    background: var(--surface);
+    box-shadow: inset 2px 0 0 var(--primary);
+  }
+
+  html.js .pindex-row[data-active="true"] {
+    border-top-color: transparent;
+  }
+
+  html.js .pindex-row[data-active="true"] + .pindex-row {
+    border-top-color: transparent;
+  }
+
+  html.js .pindex-links,
+  html.js .pindex-note {
+    opacity: 0;
+    transition: opacity 150ms var(--ease);
+  }
+
+  html.js .pindex-row[data-active="true"] .pindex-links,
+  html.js .pindex-row[data-active="true"] .pindex-note {
+    opacity: 1;
+  }
+}
+
+.pindex-frame {
+  position: sticky;
+  top: 7rem;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 1px solid var(--outline-variant);
+  border-radius: 1rem;
+  background: var(--surface-variant);
+}
+
+.pindex-frame-item {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.03);
+  transition:
+    opacity 400ms var(--ease),
+    transform 600ms var(--ease-enter);
+}
+
+.pindex-frame-item[data-active="true"] {
+  opacity: 1;
+  transform: none;
 }
 
 /* ── Experience timeline ── */
@@ -926,6 +1096,151 @@ html:not(.js) .timeline-line {
   transition-duration: 90ms;
 }
 
+/* ── Project sheet (project-index.tsx): native <dialog> like the CV one. Below
+   lg it is a bottom sheet that slides up (and follows a swipe down, moved by
+   motion on the inner panel); from lg it is a centred panel. ── */
+.project-sheet {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--on-surface);
+  overflow: visible;
+  transform: translateY(100%);
+  transition:
+    transform 280ms var(--ease-enter),
+    overlay 280ms allow-discrete,
+    display 280ms allow-discrete;
+}
+
+.project-sheet[open] {
+  transform: none;
+}
+
+@starting-style {
+  .project-sheet[open] {
+    transform: translateY(100%);
+  }
+}
+
+/* Closed by a swipe: the panel already left with the finger. */
+.project-sheet[data-swiped] {
+  transition: none;
+}
+
+.project-sheet::backdrop {
+  background: rgba(5, 6, 9, 0);
+  backdrop-filter: blur(0);
+  transition:
+    background-color 220ms var(--ease),
+    backdrop-filter 220ms var(--ease),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+
+.project-sheet[open]::backdrop {
+  background: rgba(5, 6, 9, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+@starting-style {
+  .project-sheet[open]::backdrop {
+    background: rgba(5, 6, 9, 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+.project-sheet-panel {
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--outline-variant);
+  border-bottom: 0;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: var(--surface);
+  box-shadow: 0 -20px 60px -20px rgba(0, 0, 0, 0.7);
+}
+
+/* The grip and the picture are the drag handle; the text below scrolls. */
+.project-sheet-handle {
+  position: relative;
+  touch-action: none;
+}
+
+.project-sheet-grip {
+  position: absolute;
+  top: 0.625rem;
+  left: 50%;
+  z-index: 1;
+  width: 2.5rem;
+  height: 0.3125rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--on-surface) 70%, transparent);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%);
+}
+
+.project-sheet-close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -0.375rem -0.5rem 0 0;
+  border-radius: 999px;
+  color: var(--on-surface-variant);
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.project-sheet-close:hover {
+  background: var(--surface-variant);
+  color: var(--on-surface);
+}
+
+@media (min-width: 1024px) {
+  .project-sheet {
+    width: min(100% - 4rem, 40rem);
+    margin: auto;
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+    transition:
+      opacity 220ms var(--ease),
+      transform 220ms var(--ease),
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
+  }
+
+  .project-sheet[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .project-sheet[open] {
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+    }
+  }
+
+  .project-sheet-panel {
+    max-height: 88vh;
+    border-bottom: 1px solid var(--outline-variant);
+    border-radius: 1.25rem;
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+  }
+
+  .project-sheet-handle {
+    touch-action: auto;
+  }
+
+  .project-sheet-grip {
+    display: none;
+  }
+}
+
 /* ── Hero intro ──
    On load the name rises line by line out of a mask, then the role, the lead
    and the buttons, then the terminal. Gated on html.js so a missing/slow script
@@ -980,7 +1295,6 @@ html.js .hero-aside {
   html.js .hero-graph .hero-graph-branch,
   html.js .hero-graph .hero-graph-commit,
   .terminal-beat:not(.invisible),
-  .card-enter,
   #mobile-menu {
     animation: none;
     opacity: 1;
@@ -989,16 +1303,30 @@ html.js .hero-aside {
 
   .cv-dialog,
   .cv-dialog::backdrop,
+  .project-sheet,
+  .project-sheet::backdrop,
   .zoom-img,
   .card-outline,
   .skill-icon,
   html.js .chapter-card,
-  .timeline-item {
+  .timeline-item,
+  .pindex-row,
+  .pindex-frame-item,
+  html.js .pindex-links,
+  html.js .pindex-note {
     transition: none;
   }
 
-  .card-lift:hover,
-  .card-lift:hover .zoom-img,
+  /* The sheet appears and leaves in place: no slide from the bottom edge. */
+  .project-sheet,
+  .project-sheet[open] {
+    transform: none;
+  }
+
+  .pindex-frame-item {
+    transform: none;
+  }
+
   :hover > .zoom-img,
   .skill-tile:hover .skill-icon,
   .button-primary:hover,
