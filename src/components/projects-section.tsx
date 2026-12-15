@@ -3,15 +3,10 @@
 import { useState } from "react"
 import Image from "next/image"
 import { seedProjects } from "@/lib/projects/seed-projects"
-import { ProjectCarousel } from "@/components/project-carousel"
+import { FeaturedChapters, placeholderStyle, statusLabel } from "@/components/featured-chapters"
+import { Reveal } from "@/components/motion/reveal"
 
 const PAGE_SIZE = 3
-
-const statusLabel: Record<string, string> = {
-  in_progress: "en progreso",
-  completed: "completado",
-  private: "privado",
-}
 
 // Featured = the projects that also appear in the CV, kept in the CV's own
 // order (public/resume.json) so both documents tell the same story about
@@ -24,13 +19,6 @@ const otherProjects = [...seedProjects.filter((p) => !p.featured)].sort(
   (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
 )
 
-const placeholderStyle: React.CSSProperties = {
-  backgroundColor: "var(--surface-variant)",
-  backgroundImage:
-    "radial-gradient(70% 70% at 30% 0%, rgba(249, 115, 22, 0.12), transparent 70%), radial-gradient(circle, var(--outline-variant) 1px, transparent 1.4px)",
-  backgroundSize: "100% 100%, 22px 22px",
-}
-
 export function ProjectsSection() {
   const [page, setPage] = useState(1)
 
@@ -42,26 +30,28 @@ export function ProjectsSection() {
   return (
     <section className="bg-surface-container-low py-section" id="projects">
       <div className="mx-auto max-w-container px-page">
-        <h2 className="section-title">Proyectos destacados</h2>
-      </div>
-
-      <div className="mt-10">
-        <div className="mx-auto max-w-container px-page">
-          <ProjectCarousel projects={featuredProjects} />
+        <Reveal>
+          <h2 className="section-title">Proyectos destacados</h2>
+        </Reveal>
+        <div className="mt-10 lg:mt-4">
+          <FeaturedChapters projects={featuredProjects} />
         </div>
       </div>
 
       {otherProjects.length > 0 && (
-        <div className="mx-auto mt-16 max-w-container px-page">
+        <Reveal className="mx-auto mt-16 max-w-container px-page">
           <h3 className="mb-6 text-xl font-semibold">Otros proyectos</h3>
           <div className="grid gap-6 lg:grid-cols-3">
-            {visible.map((project) => (
-                <article className="card-outline flex flex-col overflow-hidden rounded-xl" key={project.id}>
+            {visible.map((project, i) => (
+                <article
+                  className={`card-outline card-lift flex flex-col overflow-hidden rounded-xl ${i >= PAGE_SIZE ? "card-enter" : ""}`}
+                  key={project.id}
+                >
                   {project.primaryImage ? (
                     <div className="relative h-48 overflow-hidden border-b border-outline-variant bg-surface-variant">
                       <Image
                         alt={project.primaryImage.alt}
-                        className="object-cover"
+                        className="zoom-img object-cover"
                         fill
                         sizes="(min-width: 1024px) 360px, 100vw"
                         src={project.primaryImage.url}
@@ -97,7 +87,7 @@ export function ProjectsSection() {
                       {project.links.length > 0 ? (
                         project.links.map((link) => (
                           <a
-                            className="inline-flex items-center gap-1 text-sm font-semibold text-primary"
+                            className="link-arrow"
                             href={link.url}
                             key={link.label}
                             rel="noreferrer"
@@ -106,7 +96,7 @@ export function ProjectsSection() {
                             <span className="material-symbols-outlined text-base leading-none">
                               {link.label === "GitHub" ? "code" : "open_in_new"}
                             </span>
-                            <span className="hover:underline underline-offset-2">{link.label}</span>
+                            <span className="link-draw">{link.label}</span>
                           </a>
                         ))
                       ) : (
@@ -128,7 +118,7 @@ export function ProjectsSection() {
               </button>
             </div>
           )}
-        </div>
+        </Reveal>
       )}
     </section>
   )

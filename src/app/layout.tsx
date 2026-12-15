@@ -35,9 +35,9 @@ const MATERIAL_SYMBOLS = [
   "open_in_new",
   "menu",
   "smart_toy",
-  "chevron_left",
-  "chevron_right",
-].join(",");
+  "pause",
+  "play_arrow",
+].sort().join(",");
 
 const description =
   "Portfolio de Lorenzo Graizzaro, Software Developer & AI Engineer con proyectos en React/Next.js, TypeScript, Node.js/NestJS, Kotlin, Spring Boot, Docker y bases de datos SQL.";
@@ -108,7 +108,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Progressive enhancement flag: JS-only motion (hero entrance, carousel) is gated on html.js. */}
+        {/* Progressive enhancement flag: JS-only motion (hero entrance, pinned project chapters) is gated on html.js. */}
         <script
           dangerouslySetInnerHTML={{
             __html: "document.documentElement.classList.add('js')",
