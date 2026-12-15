@@ -2,6 +2,81 @@ import { Project } from "./project";
 
 export const seedProjects = [
   new Project({
+    id: "anotadortruco",
+    title: "Anotador de truco",
+    slug: "anotadortruco",
+    summary:
+      "Resuelve llevar la cuenta en una partida de truco: anota con fósforos en cuadros de cinco, a 15 o a 30 con malas y buenas, y tiene el reglamento completo a mano. Se abre desde el link, se instala en el celular y anda sin conexión.",
+    description:
+      "App Next.js 16 con export estático en GitHub Pages, sin backend: la partida y la configuración viven en localStorage. Un service worker escrito a mano la deja instalable y usable sin conexión. La lógica de puntaje es pura y vive en lib/, separada de la UI en components/, con tests unitarios y de componentes en Vitest y Testing Library. El tamaño de los cuadros sale del alto que queda en pantalla, así una columna de 30 puntos entra entera en celulares chicos, y el diseño gira alrededor de los fósforos, con dos temas cálidos.",
+    stack: ["React/Next.js", "TypeScript", "Tailwind", "Service Worker", "Vitest", "Testing Library", "pnpm"],
+    githubUrl: "https://github.com/LorenGrz/AnotadorTruco",
+    liveUrl: "https://lorengrz.github.io/landing-anotadortruco/",
+    status: "completed",
+    featured: false,
+    images: [
+      {
+        url: "/anotadortruco-cover.jpg",
+        alt: "Naipes de la baraja española sobre un paño verde: cincos, seises y sietes de copas y bastos, con sus sotas, caballos y reyes.",
+      },
+    ],
+    createdAt: new Date("2026-12-15T00:00:00.000Z").toISOString(),
+    updatedAt: new Date("2026-12-15T00:00:00.000Z").toISOString(),
+  }),
+  new Project({
+    id: "impostorgame",
+    title: "ImpostorGame",
+    slug: "impostorgame",
+    summary:
+      "Resuelve jugar al impostor en grupo con un solo celular: reparte la palabra en secreto pasando el teléfono, sortea quién arranca el debate, toma el tiempo y revela quién era. Sirve para grupos de 3 a 20, se instala y anda sin internet.",
+    description:
+      "App Next.js 16 (App Router, export estático) deployada en GitHub Pages con GitHub Actions. Todo corre en el cliente: la configuración y las palabras ya usadas viven en localStorage, sin backend. La lógica pura (ronda, mazo, timer, jugadores, storage y banco de palabras) está en lib/ y se testea con Vitest sin React; la UI tiene una pantalla por fase del juego, manejada por una unión discriminada. Un service worker escrito a mano la hace instalable y offline: como un export estático no puede listar sus archivos con hash de antemano, la página le pasa al service worker cada archivo que ya cargó, así que con una visita alcanza para jugar sin conexión. Más de mil palabras en 15 temáticas, que no se repiten hasta agotarlas.",
+    stack: [
+      "React/Next.js",
+      "TypeScript",
+      "Tailwind",
+      "Service Worker",
+      "Vitest",
+      "Testing Library",
+      "pnpm",
+      "GitHub Actions",
+    ],
+    githubUrl: "https://github.com/LorenGrz/ImpostorGame",
+    liveUrl: "https://lorengrz.github.io/landing-impostorgame/",
+    status: "completed",
+    featured: false,
+    images: [
+      {
+        url: "/impostorgame-cover.jpg",
+        alt: "Un grupo de amigos alrededor de una mesa redonda con mantel amarillo, con los celulares en la mano.",
+      },
+    ],
+    createdAt: new Date("2026-12-15T00:00:00.000Z").toISOString(),
+    updatedAt: new Date("2026-12-15T00:00:00.000Z").toISOString(),
+  }),
+  new Project({
+    id: "mecanografiagame",
+    title: "MecanografiaGame",
+    slug: "mecanografiagame",
+    summary:
+      "Resuelve practicar mecanografía en el teclado US-International, en español: 76 lecciones que presentan el teclado fila por fila, un modo de texto por tiempo o por palabras y la opción de pegar tu propio texto. Un teclado grande en pantalla marca la próxima tecla y las manos muestran qué dedo usar.",
+    description:
+      "App Next.js 16 (App Router, export estático) en GitHub Pages, deployada con GitHub Actions. Corre solo en el cliente: el progreso se guarda en localStorage. La lógica pura (motor, lecciones, palabras, mapa del teclado y storage) vive en lib/ y se testea con Vitest sin React; un solo hook, useTypingGame, maneja el estado de la UI. Las tildes con teclas muertas y la ñ con AltGr se resuelven con un input oculto y los eventos input y compositionend, sin decodificar códigos de tecla. Usa listas de palabras propias en vez de las de Monkeytype (GPL), y todo escala desde una sola unidad de tamaño para que el teclado y las manos entren siempre en pantalla.",
+    stack: ["React/Next.js", "TypeScript", "Tailwind", "Vitest", "Testing Library", "pnpm", "GitHub Actions"],
+    githubUrl: "https://github.com/LorenGrz/MecanografiaGame",
+    liveUrl: "https://lorengrz.github.io/landing-mecanografiagame/",
+    status: "completed",
+    featured: false,
+    images: [
+      {
+        url: "/mecanografiagame-cover.jpg",
+        alt: "Dos manos escribiendo sobre un teclado blanco, en un escritorio de madera.",
+      },
+    ],
+    createdAt: new Date("2026-12-15T00:00:00.000Z").toISOString(),
+    updatedAt: new Date("2026-12-15T00:00:00.000Z").toISOString(),
+  }),
+  new Project({
     id: "openruleta",
     title: "OpenRuleta",
     slug: "openruleta",
