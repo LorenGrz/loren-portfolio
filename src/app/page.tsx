@@ -2,6 +2,10 @@ import Image from "next/image";
 import { CVDownloadModal } from "@/components/cv-download-modal";
 import { SiteHeader } from "@/components/site-header";
 import { ProjectsSection } from "@/components/projects-section";
+import { HeroGraph } from "@/components/hero-graph";
+import { HeroTerminal } from "@/components/hero-terminal";
+import { ExperienceTimeline, type ExperienceItem } from "@/components/experience-timeline";
+import { Reveal } from "@/components/motion/reveal";
 import { contactLinks } from "@/lib/contact-links";
 
 const skills = [
@@ -58,7 +62,44 @@ const skills = [
   },
 ];
 
-const experience = [
+// Real logos (CC0, fetched with taste-skill's icons.mjs into public/icons; credits in
+// public/icons/icons-credits.json). Items without a logo (concepts, not products) show as text.
+// "ink": a black mark, inverted on the dark ground; "tone": a dark mark with brand colour, inverted keeping the hue.
+const skillIcons: Record<string, { file: string; filter?: "ink" | "tone" }> = {
+  "React/Next.js": { file: "react" },
+  TypeScript: { file: "typescript" },
+  "Tailwind CSS": { file: "tailwindcss" },
+  "HTML/CSS": { file: "html-5" },
+  "Node.js": { file: "nodejs" },
+  "Next.js": { file: "nextjs", filter: "ink" },
+  Kotlin: { file: "kotlin" },
+  "Spring Boot": { file: "spring" },
+  FastAPI: { file: "fastapi" },
+  GraphQL: { file: "graphql" },
+  PostgreSQL: { file: "postgres" },
+  MySQL: { file: "mysql", filter: "tone" },
+  MongoDB: { file: "mongodb" },
+  Redis: { file: "redis" },
+  Docker: { file: "docker" },
+  Kubernetes: { file: "kubernetes" },
+  AWS: { file: "aws", filter: "tone" },
+  GCP: { file: "google-cloud" },
+  Git: { file: "git-icon" },
+  GitHub: { file: "github", filter: "ink" },
+  pnpm: { file: "pnpm", filter: "tone" },
+  ESLint: { file: "eslint" },
+  Linux: { file: "linux-tux" },
+  Python: { file: "python" },
+  pandas: { file: "pandas-icon", filter: "tone" },
+  "scikit-learn": { file: "scikitlearn" },
+  MCP: { file: "mcp", filter: "ink" },
+  "Claude Code": { file: "claude-code" },
+  "Node.js/NestJS": { file: "nestjs" },
+  WebSockets: { file: "websocket", filter: "ink" },
+  "React Native": { file: "react" },
+};
+
+const experience: readonly ExperienceItem[] = [
   {
     role: "Full Stack Developer",
     company: "Reino Homecenter",
@@ -99,49 +140,7 @@ const experience = [
     description:
       "Resolví consultas de alto volumen por canales remotos, explicando procesos bancarios a personas no técnicas y manejando información sensible de clientes con procedimientos de seguridad estrictos.",
   },
-] as const;
-
-// Background for the hero: this repo's own branch flow (feat/fix/refactor
-// branches merged back into master with --no-ff), drawn as a static git graph.
-const branches = [
-  "M300 70 C300 110 370 100 370 140 V250 C370 290 300 280 300 320",
-  "M300 360 C300 400 230 390 230 430 V490 C230 530 300 520 300 560",
-  "M300 590 C300 630 370 620 370 660 V700 C370 740 300 730 300 760",
-  "M300 610 C300 660 440 640 440 690 V800",
 ];
-const commits: [number, number][] = [
-  [370, 160], [370, 200], [370, 240], [230, 450], [230, 480], [370, 670], [370, 700], [440, 710], [440, 760],
-];
-const merges: [number, number][] = [[300, 320], [300, 560], [300, 760]];
-
-function HeroGraph() {
-  return (
-    <svg
-      aria-hidden
-      className="hero-graph"
-      fill="none"
-      preserveAspectRatio="xMaxYMid meet"
-      viewBox="0 0 600 800"
-    >
-      <path d="M300 0 V800" />
-      {branches.map((d) => (
-        <path d={d} key={d} />
-      ))}
-      {commits.map(([cx, cy]) => (
-        <circle cx={cx} cy={cy} key={`${cx}-${cy}`} r="5" />
-      ))}
-      {merges.map(([cx, cy], i) => (
-        <circle
-          className={i === merges.length - 1 ? "hero-graph-head" : undefined}
-          cx={cx}
-          cy={cy}
-          key={`${cx}-${cy}`}
-          r="7"
-        />
-      ))}
-    </svg>
-  );
-}
 
 export default function Home() {
   return (
@@ -158,9 +157,12 @@ export default function Home() {
                 className="text-5xl font-bold leading-[0.95] tracking-tight text-on-surface sm:text-6xl lg:text-7xl"
                 style={{ fontVariationSettings: "'wdth' 120" }}
               >
-                Lorenzo
-                <br />
-                Graizzaro
+                <span className="hero-line">
+                  <span>Lorenzo</span>
+                </span>
+                <span className="hero-line">
+                  <span>Graizzaro</span>
+                </span>
               </h1>
               <p className="mt-5 text-xl font-medium text-on-surface sm:text-2xl">Software developer y AI Engineer</p>
               <p className="mt-3 max-w-xl text-lg leading-7 text-on-surface-variant">
@@ -178,46 +180,13 @@ export default function Home() {
             </div>
 
             <div className="hero-aside hidden lg:block">
-              <div className="overflow-hidden rounded-2xl border border-outline bg-surface/90 font-mono text-[13px] leading-[1.9] shadow-2xl backdrop-blur-sm">
-                <div className="flex items-center gap-2 border-b border-outline-variant px-4 py-3">
-                  <span className="h-2.5 w-2.5 rounded-full bg-outline" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-outline" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-outline" />
-                  <span className="ml-2.5 text-xs text-on-surface-variant">~/projects/portfolio</span>
-                </div>
-                <div className="px-5 py-5 text-on-surface-variant">
-                  <p>
-                    <span className="text-primary">›</span>{" "}
-                    <span className="text-on-surface">sumá OpenRuleta a la sección de proyectos</span>
-                  </p>
-                  <div className="mt-2.5 grid grid-cols-[6.5rem_1fr] gap-x-2">
-                    <span className="text-agent-scout">scout</span>
-                    <span>lee seed-projects.ts y sus convenciones</span>
-                    <span className="text-agent-reasoner">reasoner</span>
-                    <span>decide orden, imagen y links</span>
-                    <span className="text-agent-worker">worker</span>
-                    <span>implementa la entrada nueva</span>
-                  </div>
-                  <p className="mt-2.5 flex gap-x-4">
-                    <span><span className="text-secondary">✓</span> pnpm lint</span>
-                    <span><span className="text-secondary">✓</span> typecheck</span>
-                    <span><span className="text-secondary">✓</span> build</span>
-                  </p>
-                  <p>
-                    <span className="text-secondary">✓</span> deploy en GitHub Pages
-                  </p>
-                  <p className="mt-1.5 flex items-center gap-2">
-                    <span className="text-primary">›</span>
-                    <span aria-hidden className="caret-blink h-[1.15em] w-[0.6em] bg-on-surface" />
-                  </p>
-                </div>
-              </div>
+              <HeroTerminal />
             </div>
           </div>
         </section>
 
         <section className="bg-surface-container-low py-section" id="about">
-          <div className="mx-auto grid max-w-container gap-10 px-page lg:grid-cols-12 lg:items-center">
+          <Reveal className="mx-auto grid max-w-container gap-10 px-page lg:grid-cols-12 lg:items-center">
             <div className="order-2 lg:order-1 lg:col-span-7">
               <h2 className="section-title">Sobre mí</h2>
               <div className="mt-6 space-y-4 text-base leading-7 text-on-surface-variant">
@@ -259,7 +228,7 @@ export default function Home() {
                 <div className="relative aspect-square overflow-hidden rounded-2xl border border-outline">
                   <Image
                     alt="Lorenzo Graizzaro"
-                    className="object-cover"
+                    className="zoom-img object-cover"
                     fill
                     sizes="(min-width: 640px) 320px, 256px"
                     src="/me.jpg"
@@ -267,48 +236,61 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </section>
 
         <section className="mx-auto max-w-container px-page py-section" id="skills">
-          <h2 className="section-title">Habilidades</h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {skills.map((group) => (
-              <article
-                className={`card-outline rounded-xl p-5 ${group.learning ? "border-dashed border-primary/40 sm:col-span-2 lg:col-span-3" : ""}`}
-                key={group.title}
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-[22px] text-primary">{group.icon}</span>
-                  <h3 className="text-lg font-semibold">{group.title}</h3>
-                </div>
-                <p className={`mt-3 text-sm leading-6 ${group.learning ? "text-primary" : "text-on-surface-variant"}`}>
-                  {group.items.join(", ")}
-                </p>
-              </article>
-            ))}
-          </div>
+          <Reveal>
+            <h2 className="section-title">Habilidades</h2>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+              {skills.map((group) => (
+                <article
+                  className={`card-outline rounded-xl p-5 ${group.learning ? "border-dashed border-primary/40 sm:col-span-2 lg:col-span-3" : ""}`}
+                  key={group.title}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="material-symbols-outlined text-[22px] text-primary">{group.icon}</span>
+                    <h3 className="text-lg font-semibold">{group.title}</h3>
+                  </div>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {group.items.map((item) => {
+                      const icon = skillIcons[item];
+                      return (
+                        <li className="skill-tile" data-learning={group.learning} key={item}>
+                          {icon && (
+                            // eslint-disable-next-line @next/next/no-img-element -- static export, unoptimized SVG
+                            <img
+                              alt=""
+                              className="skill-icon"
+                              data-filter={icon.filter}
+                              height={20}
+                              loading="lazy"
+                              src={`/icons/${icon.file}.svg`}
+                              width={20}
+                            />
+                          )}
+                          {item}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </Reveal>
         </section>
 
         <ProjectsSection />
 
         <section className="mx-auto max-w-container px-page py-section" id="experience">
-          <h2 className="section-title">Experiencia</h2>
-          <ol className="timeline mt-12 flex max-w-2xl flex-col gap-10">
-            {experience.map((item) => (
-              <li className="relative pl-8" key={`${item.company}-${item.role}`}>
-                <span className="timeline-dot" data-current={item.current} aria-hidden />
-                <p className="font-mono text-sm text-primary">{item.period}</p>
-                <h3 className="mt-2 text-xl font-semibold">{item.company}</h3>
-                <p className="mt-1 font-medium text-on-surface-variant">{item.role}</p>
-                <p className="mt-3 max-w-lg text-sm leading-6 text-on-surface-variant">{item.description}</p>
-              </li>
-            ))}
-          </ol>
+          <Reveal>
+            <h2 className="section-title">Experiencia</h2>
+          </Reveal>
+          <ExperienceTimeline items={experience} />
         </section>
 
         <section className="bg-surface-container-low py-section" id="contact">
-          <div className="mx-auto max-w-container px-page">
+          <Reveal className="mx-auto max-w-container px-page">
             <h2 className="section-title">Contacto</h2>
             <p className="mt-4 max-w-xl text-base leading-7 text-on-surface-variant">
               Estoy disponible para entrevistas técnicas y conversaciones sobre aplicaciones web prácticas.
@@ -326,7 +308,7 @@ export default function Home() {
                 </a>
               ))}
             </div>
-          </div>
+          </Reveal>
         </section>
       </main>
 

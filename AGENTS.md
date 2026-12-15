@@ -25,8 +25,10 @@ con Next.js (`output: "export"`) y deployado en GitHub Pages.
 ## Stack
 
 Next.js 16 (App Router) · React 19 · TypeScript 5 · Tailwind CSS 4 · pnpm 11.
-Fuentes (Geist, JetBrains Mono) self-host vía `next/font`. Iconos: Material
-Symbols cargados por `<link>` con `icon_names=` para subsetear glifos.
+Fuentes (Mona Sans, JetBrains Mono) self-host vía `next/font`. Iconos: Material
+Symbols cargados por `<link>` con `icon_names=` para subsetear glifos (un glifo
+nuevo hay que sumarlo a `MATERIAL_SYMBOLS` en `layout.tsx` o se ve su nombre
+como texto). Animación: `motion` (ADR 0002).
 
 ## Arquitectura — ojo con esto
 
@@ -92,9 +94,8 @@ pnpm cv   # regenera los dos PDFs desde resume.json/resume.en.json
   en el build.
 - Scroll-reveal solo oculta contenido cuando hay JS (`html.js`); sin JS se ve
   todo igual (progressive enhancement, no rompe accesibilidad).
-- Ya existe `.agents/CONTEXT.md` con notas más detalladas de estructura de
-  carpetas (quedó desactualizado en la parte de arquitectura/DB — este
-  CLAUDE.md es la versión al día).
+- `.agents/` está en `.gitignore`: `.agents/CONTEXT.md`, si existe, es solo
+  local. Este AGENTS.md es la versión al día.
 
 ## Diseño
 
@@ -116,34 +117,64 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   clase `.contact-link` (vía `src/lib/contact-links.ts`, compartido con la
   sección Contacto) en vez de texto plano.
 - Hero: sin imagen de fondo. Desde 2026-10-30 (refinamiento con
-  `frontend-design`) el fondo es un SVG estático `HeroGraph` en `page.tsx`:
+  `frontend-design`) el fondo es un SVG `HeroGraph` (`hero-graph.tsx`):
   un grafo de ramas git (feat/fix/refactor que vuelven a master con merges
   `--no-ff`), con la clase `.hero-graph` en `globals.css`, enmascarado hacia
   el texto y oculto en < 640px. Se quitaron la aurora, la grilla, el grano y
   la píldora "Disponible para nuevas oportunidades". La terminal del hero es
   el único elemento llamativo; sus colores de agente son tokens
-  `--agent-scout/-reasoner/-worker`. El único movimiento automático es la
-  entrada del hero: no hay scroll-reveal (se borró `scroll-reveal.tsx`) ni
-  rótulos `section-kicker` sobre los títulos. Los `h2` son cortos ("Sobre
-  mí", "Habilidades", "Proyectos destacados", "Experiencia", "Contacto"),
-  alineados a la izquierda y sin punto final. Mono solo para código/datos
-  (terminal, stack de proyectos, fechas). Sin librería de animación: se
-  evaluó `motion`/framer-motion pero no se usó.
-- Proyectos (`projects-section.tsx` + `project-carousel.tsx`): los destacados
-  ahora son los 5 que aparecen en el CV (`public/resume.json`), en ese mismo
+  `--agent-scout/-reasoner/-worker`. Sin rótulos `section-kicker` sobre los
+  títulos. Los `h2` son cortos ("Sobre mí", "Habilidades", "Proyectos
+  destacados", "Experiencia", "Contacto"), alineados a la izquierda y sin
+  punto final. Mono solo para código/datos (terminal, stack de proyectos,
+  fechas).
+- Motion (2026-12-15, ADR 0002, rama `feat/taste-redesign`): librería
+  `motion` + skill `design-taste-frontend` (`Leonxlnx/taste-skill`, instalada
+  en el hub vía `skills/external/`) usada **como referencia**, no su proceso
+  completo (se mantienen estructura, copy y paleta). Qué se mueve:
+  - Hero: el `HeroGraph` (`hero-graph.tsx`) se dibuja al cargar
+    (`pathLength="1"` + `stroke-dashoffset`), el h1 sube línea por línea
+    desde una máscara (`.hero-line`) y la terminal (`hero-terminal.tsx`)
+    tipea el prompt y los agentes en loop, con botón de pausa (WCAG 2.2.2).
+    Las entradas del hero son CSS condicionado a `html.js`.
+  - Reveal por sección (`components/motion/reveal.tsx`): cada bloque sube
+    16px una sola vez al entrar; nunca card por card.
+  - Dos "momentos": capítulos de proyectos destacados y timeline de
+    Experiencia (`experience-timeline.tsx`, línea naranja que crece con el
+    scroll y enciende cada puesto).
+  - Capa hover/press con los tokens de taste (`--ease`, `--ease-enter`,
+    `--ease-io` en `:root`): botones suben 1px y se hunden al click, cards
+    `.card-lift` suben 2px, imágenes `.zoom-img` 1.03, `.link-draw` dibuja
+    el subrayado. Solo con `(hover: hover) and (pointer: fine)`.
+  - Nav: el indicador de la píldora es un `layoutId` de motion (dentro de
+    `MotionConfig reducedMotion="user"`), y el header suma un fondo
+    degradado con blur al scrollear (`data-scrolled`).
+  - Regla: el HTML estático nunca trae `opacity:0` en línea (no usar
+    `initial` de motion en contenido); sin JS todo se ve, y bajo
+    `prefers-reduced-motion` todo queda quieto y visible.
+- Proyectos (`projects-section.tsx` + `featured-chapters.tsx`): los destacados
+  son los 5 que aparecen en el CV (`public/resume.json`), en ese mismo
   orden — Prioria, StudyQuest, OpenRuleta, FraudDetector, BookLibre (desde
-  2026-10-15 el CV tiene los 4 primeros; el carrusel sigue con 5) — en un
-  carrusel de a uno (2026-10-07): con JS el track se mueve con `transform` +
-  transición CSS (no `scrollIntoView` smooth, que se ignora si el SO/navegador
-  tiene animaciones desactivadas), con drag/swipe por pointer events y ←/→;
-  bajo `prefers-reduced-motion` hace crossfade en vez de deslizar. Sin JS
-  (`html:not(.js)`) cae a una tira `scroll-snap` nativa. El `gap` del track
-  en CSS tiene que coincidir con `TRACK_GAP` en `project-carousel.tsx`.
-  El resto de proyectos quedó abajo en la grilla con paginación "ver más" que
-  ya existía. `Project.featured` ahora refleja "está en el CV", no todos
-  `true` como antes.
-- Skills: mantiene la organización en categorías de antes (no bento), solo
-  restyle.
+  2026-10-15 el CV tiene los 4 primeros; el sitio sigue con 5) — como
+  capítulos fijados (2026-12-15, reemplazan al carrusel): desde `lg` con JS
+  un marco sticky (`.chapter-frame`) muestra la imagen del capítulo que está
+  a mitad de pantalla (`useScroll`), con barra de progreso, mientras los
+  textos scrollean nativo; el resto se atenúa. El cambio de imagen es CSS
+  (`.chapter-frame-item[data-active]`), sin `opacity:0` en línea. En mobile
+  los capítulos se apilan como cards con su propia imagen; en desktop sin JS
+  o con `prefers-reduced-motion`, cards partidas imagen | texto. El modo
+  fijado vive en CSS bajo `html.js` + `(prefers-reduced-motion:
+  no-preference)` (no en utilities `lg:`) para que los fallbacks no hereden
+  esos estilos. El resto de proyectos quedó abajo en la grilla con
+  paginación "ver más"; las cards nuevas entran con `.card-enter`.
+  `Project.featured` refleja "está en el CV".
+- Skills: mantiene la organización en categorías (no bento); cada tecnología
+  es un tile `.skill-tile` con su logo real a color (SVG CC0 locales en
+  `public/icons/`, bajados con `icons.mjs` de taste-skill; procedencia en
+  `public/icons/icons-credits.json`). El mapa nombre → archivo es
+  `skillIcons` en `page.tsx`; los conceptos (RAG, LLMs, Spec-Driven…) quedan
+  como tile de texto. Las marcas negras llevan `filter: "ink"` (invert) y las
+  de texto oscuro con color (AWS, pnpm) `"tone"` (invert + hue-rotate).
 - Siempre "Node.js/NestJS", nunca "NestJS" solo, en todo texto visible del
   sitio.
 - CSS: las clases propias (`.nav-mark`, `.button-primary`, `.card-outline`,

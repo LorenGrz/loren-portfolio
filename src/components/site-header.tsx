@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
+import { motion, MotionConfig, useMotionValueEvent, useScroll } from "motion/react"
 import { CVDownloadModal } from "@/components/cv-download-modal"
 import { contactLinks } from "@/lib/contact-links"
 
@@ -15,9 +16,9 @@ const links = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
   const [activeHref, setActiveHref] = useState<string>(links[0].href)
-  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null)
-  const navRef = useRef<HTMLDivElement>(null)
-  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
+  const [scrolled, setScrolled] = useState(false)
+  const { scrollY } = useScroll()
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24))
 
   useEffect(() => {
     if (!open) return
@@ -53,25 +54,8 @@ export function SiteHeader() {
     return () => observer.disconnect()
   }, [])
 
-  // Slide the pill indicator under the active link. Runs after activeHref
-  // changes and on resize; measurement-only, so it never affects the links'
-  // own visibility or click targets if it fails to run.
-  useEffect(() => {
-    const measure = () => {
-      const el = linkRefs.current[activeHref]
-      const nav = navRef.current
-      if (!el || !nav) return
-      const navBox = nav.getBoundingClientRect()
-      const elBox = el.getBoundingClientRect()
-      setIndicator({ left: elBox.left - navBox.left, width: elBox.width })
-    }
-    measure()
-    window.addEventListener("resize", measure)
-    return () => window.removeEventListener("resize", measure)
-  }, [activeHref])
-
   return (
-    <header className="fixed top-0 z-50 w-full">
+    <header className="site-header fixed top-0 z-50 w-full" data-scrolled={scrolled}>
       <a
         href="#top"
         className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-4 focus-visible:top-3 focus-visible:z-10 focus-visible:rounded-md focus-visible:bg-primary focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:font-semibold focus-visible:text-white"
@@ -80,28 +64,29 @@ export function SiteHeader() {
       </a>
 
       <div className="relative z-10 mx-auto flex max-w-container items-center gap-3 px-page py-4">
-        <nav aria-label="Principal" className="nav-pill relative hidden lg:flex" ref={navRef}>
-          {indicator && (
-            <span
-              aria-hidden
-              className="nav-pill-indicator"
-              style={{ transform: `translateX(${indicator.left}px)`, width: `${indicator.width}px` }}
-            />
-          )}
+        {/* reducedMotion="user": the indicator jumps instead of sliding under reduced motion. */}
+        <MotionConfig reducedMotion="user">
+        <nav aria-label="Principal" className="nav-pill relative hidden lg:flex">
           {links.map((link) => (
             <a
               className="nav-pill-link"
               data-active={activeHref === link.href}
               href={link.href}
               key={link.href}
-              ref={(el) => {
-                linkRefs.current[link.href] = el
-              }}
             >
+              {activeHref === link.href && (
+                <motion.span
+                  aria-hidden
+                  className="nav-pill-indicator"
+                  layoutId="nav-pill-indicator"
+                  transition={{ type: "spring", bounce: 0, duration: 0.4 }}
+                />
+              )}
               {link.label}
             </a>
           ))}
         </nav>
+        </MotionConfig>
 
         <div className="ml-auto flex items-center gap-2">
           <div className="hidden sm:block">
