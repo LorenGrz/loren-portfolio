@@ -3,7 +3,8 @@
 import { useState } from "react"
 import Image from "next/image"
 import { seedProjects } from "@/lib/projects/seed-projects"
-import { FeaturedChapters, placeholderStyle, statusLabel } from "@/components/featured-chapters"
+import { FeaturedChapters } from "@/components/featured-chapters"
+import { placeholderStyle, ProjectLinks, StackChips, StatusPill } from "@/components/project-parts"
 import { Reveal } from "@/components/motion/reveal"
 
 const PAGE_SIZE = 3
@@ -68,40 +69,17 @@ export function ProjectsSection() {
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-start justify-between gap-3">
                       <h4 className="min-w-0 text-xl font-semibold">{project.title}</h4>
-                      <span className="shrink-0 rounded-full bg-primary-soft px-2 py-1 text-xs font-medium text-primary">
-                        {statusLabel[project.status] ?? project.status.replace("_", " ")}
-                      </span>
+                      <StatusPill className="shrink-0 px-2" status={project.status} />
                     </div>
                     <p className="mt-3 min-h-20 text-sm leading-6 text-on-surface-variant">{project.summary}</p>
                     <div className="mt-5 flex flex-wrap gap-2">
-                      {project.stack.slice(0, 6).map((item) => (
-                        <span className="rounded-full bg-background px-2 py-1 font-mono text-xs text-on-surface-variant" key={item}>
-                          {item}
-                        </span>
-                      ))}
+                      <StackChips chipClassName="bg-background px-2" stack={project.stack} />
                     </div>
                     {project.repositoryNote ? (
                       <p className="mt-4 text-xs leading-5 text-on-surface-variant">{project.repositoryNote}</p>
                     ) : null}
                     <div className="mt-auto flex gap-4 pt-6">
-                      {project.links.length > 0 ? (
-                        project.links.map((link) => (
-                          <a
-                            className="link-arrow"
-                            href={link.url}
-                            key={link.label}
-                            rel="noreferrer"
-                            target="_blank"
-                          >
-                            <span className="material-symbols-outlined text-base leading-none">
-                              {link.label === "GitHub" ? "code" : "open_in_new"}
-                            </span>
-                            <span className="link-draw">{link.label}</span>
-                          </a>
-                        ))
-                      ) : (
-                        <span className="text-sm text-on-surface-variant">Repositorio privado</span>
-                      )}
+                      <ProjectLinks project={project} />
                     </div>
                   </div>
                 </article>

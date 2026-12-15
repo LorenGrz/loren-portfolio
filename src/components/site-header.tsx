@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { motion, useMotionValueEvent, useScroll } from "motion/react"
+import { motion, MotionConfig, useMotionValueEvent, useScroll } from "motion/react"
 import { CVDownloadModal } from "@/components/cv-download-modal"
 import { contactLinks } from "@/lib/contact-links"
 
@@ -64,6 +64,8 @@ export function SiteHeader() {
       </a>
 
       <div className="relative z-10 mx-auto flex max-w-container items-center gap-3 px-page py-4">
+        {/* reducedMotion="user": the indicator jumps instead of sliding under reduced motion. */}
+        <MotionConfig reducedMotion="user">
         <nav aria-label="Principal" className="nav-pill relative hidden lg:flex">
           {links.map((link) => (
             <a
@@ -84,6 +86,7 @@ export function SiteHeader() {
             </a>
           ))}
         </nav>
+        </MotionConfig>
 
         <div className="ml-auto flex items-center gap-2">
           <div className="hidden sm:block">

@@ -57,17 +57,16 @@ export function HeroTerminal() {
         <span className="h-2.5 w-2.5 rounded-full bg-outline" />
         <span className="h-2.5 w-2.5 rounded-full bg-outline" />
         <span className="ml-2.5 text-xs text-on-surface-variant">~/projects/portfolio</span>
-        {!reduce && (
-          <button
-            aria-label={paused ? "Reanudar animación de la terminal" : "Pausar animación de la terminal"}
-            aria-pressed={paused}
-            className="terminal-toggle ml-auto"
-            onClick={() => setPaused((p) => !p)}
-            type="button"
-          >
-            <span className="material-symbols-outlined text-base leading-none">{paused ? "play_arrow" : "pause"}</span>
-          </button>
-        )}
+        {/* Always rendered (server and client agree); CSS hides it without JS or under reduced motion. */}
+        <button
+          aria-label={paused ? "Reanudar animación de la terminal" : "Pausar animación de la terminal"}
+          aria-pressed={paused}
+          className="terminal-toggle ml-auto"
+          onClick={() => setPaused((p) => !p)}
+          type="button"
+        >
+          <span className="material-symbols-outlined text-base leading-none">{paused ? "play_arrow" : "pause"}</span>
+        </button>
       </div>
 
       <p className="sr-only">

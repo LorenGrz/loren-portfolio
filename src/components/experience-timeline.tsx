@@ -3,6 +3,9 @@
 import { useRef, useState } from "react"
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react"
 
+// The dot sits 0.4rem below the top of its entry (.timeline-dot in globals.css).
+const DOT_OFFSET = 6
+
 export type ExperienceItem = {
   readonly role: string
   readonly company: string
@@ -15,7 +18,7 @@ export type ExperienceItem = {
  * Experience as a timeline that draws itself: an orange line grows down the
  * list with the scroll, and each entry lights up once the line reaches it.
  * The server renders every entry lit (no JS: nothing dims); reduced motion
- * shows the line drawn and every entry lit.
+ * shows the line drawn (CSS) and every entry lit.
  */
 export function ExperienceTimeline({ items }: { items: readonly ExperienceItem[] }) {
   const listRef = useRef<HTMLOListElement>(null)
@@ -25,13 +28,18 @@ export function ExperienceTimeline({ items }: { items: readonly ExperienceItem[]
   // -1 on the server and before the first scroll event: every entry stays lit.
   const [reached, setReached] = useState(-1)
 
+  // Lit = the line's tip (p of the list's real height) has passed the entry's dot.
   useMotionValueEvent(scrollYProgress, "change", (p) => {
-    setReached(Math.floor(p * items.length + 0.35))
+    const list = listRef.current
+    if (!list) return
+    const tip = p * list.offsetHeight
+    const dots = Array.from(list.querySelectorAll<HTMLElement>(".timeline-item"), (li) => li.offsetTop + DOT_OFFSET)
+    setReached(dots.filter((y) => y <= tip).length)
   })
 
   return (
     <ol className="timeline mt-12 flex max-w-2xl flex-col gap-10" ref={listRef}>
-      <motion.span aria-hidden className="timeline-line" style={{ scaleY: reduce ? 1 : line }} />
+      <motion.span aria-hidden className="timeline-line" style={{ scaleY: line }} />
       {items.map((item, i) => (
         <li
           className="timeline-item relative pl-8"

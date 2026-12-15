@@ -30,7 +30,7 @@ skill, sin carruseles, sin fade-in al scrollear y sin violeta.
   chequeo informativo, no bloqueante.
 - El carrusel de destacados se reemplaza por **capítulos fijados**: en desktop con JS un marco
   sticky muestra el proyecto que está a mitad de pantalla mientras los textos scrollean de forma
-  nativa (sin scroll-jacking).
+  nativa (sin scroll-jacking). Con reduced motion o sin JS, cards partidas imagen | texto.
 - La regla de progressive enhancement sigue vigente: el HTML estático nunca trae `opacity:0` en
   línea. Las entradas del hero son CSS condicionado a `html.js`, el reveal oculta solo después de
   hidratar y solo lo que está debajo del pliegue, y bajo `prefers-reduced-motion` todo queda quieto

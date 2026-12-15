@@ -64,7 +64,7 @@ const skills = [
 
 // Real logos (CC0, fetched with taste-skill's icons.mjs into public/icons; credits in
 // public/icons/icons-credits.json). Items without a logo (concepts, not products) show as text.
-// "ink": a black mark, inverted on the dark ground; "tone": dark text plus a brand colour, inverted keeping the hue.
+// "ink": a black mark, inverted on the dark ground; "tone": a dark mark with brand colour, inverted keeping the hue.
 const skillIcons: Record<string, { file: string; filter?: "ink" | "tone" }> = {
   "React/Next.js": { file: "react" },
   TypeScript: { file: "typescript" },
@@ -77,7 +77,7 @@ const skillIcons: Record<string, { file: string; filter?: "ink" | "tone" }> = {
   FastAPI: { file: "fastapi" },
   GraphQL: { file: "graphql" },
   PostgreSQL: { file: "postgres" },
-  MySQL: { file: "mysql" },
+  MySQL: { file: "mysql", filter: "tone" },
   MongoDB: { file: "mongodb" },
   Redis: { file: "redis" },
   Docker: { file: "docker" },
@@ -90,7 +90,7 @@ const skillIcons: Record<string, { file: string; filter?: "ink" | "tone" }> = {
   ESLint: { file: "eslint" },
   Linux: { file: "linux-tux" },
   Python: { file: "python" },
-  pandas: { file: "pandas-icon" },
+  pandas: { file: "pandas-icon", filter: "tone" },
   "scikit-learn": { file: "scikitlearn" },
   MCP: { file: "mcp", filter: "ink" },
   "Claude Code": { file: "claude-code" },

@@ -146,8 +146,9 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
     `--ease-io` en `:root`): botones suben 1px y se hunden al click, cards
     `.card-lift` suben 2px, imágenes `.zoom-img` 1.03, `.link-draw` dibuja
     el subrayado. Solo con `(hover: hover) and (pointer: fine)`.
-  - Nav: el indicador de la píldora es un `layoutId` de motion, y el header
-    suma un fondo degradado al scrollear (`data-scrolled`).
+  - Nav: el indicador de la píldora es un `layoutId` de motion (dentro de
+    `MotionConfig reducedMotion="user"`), y el header suma un fondo
+    degradado con blur al scrollear (`data-scrolled`).
   - Regla: el HTML estático nunca trae `opacity:0` en línea (no usar
     `initial` de motion en contenido); sin JS todo se ve, y bajo
     `prefers-reduced-motion` todo queda quieto y visible.
@@ -158,10 +159,12 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   capítulos fijados (2026-12-15, reemplazan al carrusel): desde `lg` con JS
   un marco sticky (`.chapter-frame`) muestra la imagen del capítulo que está
   a mitad de pantalla (`useScroll`), con barra de progreso, mientras los
-  textos scrollean nativo; el resto se atenúa. En mobile y sin JS los
-  capítulos se apilan como cards con su propia imagen (sin JS en desktop,
-  cards partidas imagen | texto). El layout de desktop vive en CSS bajo
-  `html.js` (no en utilities `lg:`) para que el fallback sin JS no herede
+  textos scrollean nativo; el resto se atenúa. El cambio de imagen es CSS
+  (`.chapter-frame-item[data-active]`), sin `opacity:0` en línea. En mobile
+  los capítulos se apilan como cards con su propia imagen; en desktop sin JS
+  o con `prefers-reduced-motion`, cards partidas imagen | texto. El modo
+  fijado vive en CSS bajo `html.js` + `(prefers-reduced-motion:
+  no-preference)` (no en utilities `lg:`) para que los fallbacks no hereden
   esos estilos. El resto de proyectos quedó abajo en la grilla con
   paginación "ver más"; las cards nuevas entran con `.card-enter`.
   `Project.featured` refleja "está en el CV".

@@ -28,12 +28,12 @@ export function HeroGraph() {
       ))}
       {merges.map(([cx, cy], i) => (
         <circle
-          className={i === merges.length - 1 ? "hero-graph-commit hero-graph-head" : "hero-graph-commit"}
+          className={`hero-graph-commit hero-graph-merge${i === merges.length - 1 ? " hero-graph-head" : ""}`}
           cx={cx}
           cy={cy}
           key={`${cx}-${cy}`}
           r="7"
-          style={delay(commits.length + i)}
+          style={{ ...delay(commits.length + i), "--m": i } as CSSProperties}
         />
       ))}
     </svg>
