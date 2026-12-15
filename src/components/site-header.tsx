@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { motion, MotionConfig, useMotionValueEvent, useScroll } from "motion/react"
 import { CVDownloadModal } from "@/components/cv-download-modal"
 import { contactLinks } from "@/lib/contact-links"
@@ -18,7 +18,6 @@ export function SiteHeader() {
   const [activeHref, setActiveHref] = useState<string>(links[0].href)
   const [scrolled, setScrolled] = useState(false)
   const { scrollY } = useScroll()
-  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24))
 
   useEffect(() => {
     if (!open) return
@@ -27,32 +26,54 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", onKey)
   }, [open])
 
-  // Scrollspy: highlight the nav link for the section currently in view.
-  useEffect(() => {
-    // A direct load on a hash (e.g. a shared "#projects" link) should highlight
-    // that link immediately, before the observer below gets a chance to fire.
-    if (links.some((link) => link.href === window.location.hash)) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setActiveHref(window.location.hash)
+  // Scrollspy, recomputed on every scroll: the active section is the last one whose
+  // top has passed 40% of the viewport, or the last section at the bottom of the page
+  // (it is too short to reach that line). After a nav click the clicked link wins
+  // until the smooth scroll settles, so the pill goes straight there.
+  const locked = useRef<number | undefined>(undefined)
+  const syncActive = useCallback(() => {
+    if (locked.current !== undefined) return
+    const line = window.innerHeight * 0.4
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+    let current: string = links[0].href
+    for (const link of links) {
+      const section = document.getElementById(link.href.slice(1))
+      if (section && (section.getBoundingClientRect().top <= line || (atBottom && link === links[links.length - 1]))) {
+        current = link.href
+      }
     }
-
-    const sections = links
-      .map((link) => document.getElementById(link.href.slice(1)))
-      .filter((el): el is HTMLElement => el !== null)
-    if (sections.length === 0) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting)
-        if (visible.length === 0) return
-        const top = visible.reduce((a, b) => (a.intersectionRatio > b.intersectionRatio ? a : b))
-        setActiveHref(`#${top.target.id}`)
-      },
-      { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] },
-    )
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
+    setActiveHref(current)
   }, [])
+  useMotionValueEvent(scrollY, "change", (y) => {
+    setScrolled(y > 24)
+    syncActive()
+  })
+
+  useEffect(() => {
+    // A direct load on a hash (e.g. a shared "#projects" link) or a resize resyncs.
+    syncActive()
+    const onScrollEnd = () => {
+      window.clearTimeout(locked.current)
+      locked.current = undefined
+      syncActive()
+    }
+    window.addEventListener("resize", syncActive)
+    window.addEventListener("scrollend", onScrollEnd)
+    return () => {
+      window.removeEventListener("resize", syncActive)
+      window.removeEventListener("scrollend", onScrollEnd)
+    }
+  }, [syncActive])
+
+  const goTo = (href: string) => {
+    setActiveHref(href)
+    // shortcut: scrollend is missing in older Safari, so the lock also times out.
+    window.clearTimeout(locked.current)
+    locked.current = window.setTimeout(() => {
+      locked.current = undefined
+      syncActive()
+    }, 1200)
+  }
 
   return (
     <header className="site-header fixed top-0 z-50 w-full" data-scrolled={scrolled}>
@@ -73,6 +94,7 @@ export function SiteHeader() {
               data-active={activeHref === link.href}
               href={link.href}
               key={link.href}
+              onClick={() => goTo(link.href)}
             >
               {activeHref === link.href && (
                 <motion.span
@@ -118,7 +140,10 @@ export function SiteHeader() {
                 style={{ fontVariationSettings: "'wdth' 112" }}
                 href={link.href}
                 key={link.href}
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  goTo(link.href)
+                  setOpen(false)
+                }}
               >
                 {link.label}
               </a>

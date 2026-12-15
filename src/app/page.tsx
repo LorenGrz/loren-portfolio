@@ -171,6 +171,9 @@ export default function Home() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <a className="button-primary" href="#projects">
                   Ver proyectos
+                  <span aria-hidden className="button-arrow material-symbols-outlined text-xl leading-none">
+                    arrow_downward
+                  </span>
                 </a>
                 <a className="button-secondary" href="#contact">
                   Contacto
@@ -316,12 +319,12 @@ export default function Home() {
         <div className="mx-auto flex max-w-container items-center justify-between gap-4 px-page">
           <p className="font-semibold">Lorenzo Graizzaro</p>
           <a
-            className="text-sm text-on-surface-variant hover:text-primary"
+            className="link-arrow text-on-surface-variant transition-colors hover:text-primary"
             href="https://github.com/LorenGrz/lorengrz.github.io"
             rel="noreferrer"
             target="_blank"
           >
-            Código del sitio en GitHub
+            <span className="link-draw">Código del sitio en GitHub</span>
           </a>
         </div>
       </footer>

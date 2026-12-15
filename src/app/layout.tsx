@@ -37,6 +37,8 @@ const MATERIAL_SYMBOLS = [
   "smart_toy",
   "pause",
   "play_arrow",
+  "download",
+  "arrow_downward",
 ].sort().join(",");
 
 const description =

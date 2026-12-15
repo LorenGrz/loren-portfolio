@@ -50,6 +50,21 @@
   box-sizing: border-box;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
+/* The CV dialog and the mobile menu hold the page still behind them. */
+html:has(.cv-dialog[open]) {
+  overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+  html:has(#mobile-menu) {
+    overflow: hidden;
+  }
+}
+
 body {
   font-family: var(--font-sans);
   letter-spacing: 0;
@@ -108,22 +123,29 @@ body {
 .button-primary {
   background: var(--primary);
   color: #140a03;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 24px -10px color-mix(in srgb, var(--primary) 70%, transparent);
 }
 
 .button-primary:hover {
-  background: var(--primary-dark);
-  color: white;
+  background: #fb8a3c;
 }
 
 .button-secondary {
   border: 1px solid var(--outline);
-  background: transparent;
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
   color: var(--on-surface);
 }
 
 .button-secondary:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 70%, var(--outline));
+  background: var(--surface-variant);
+}
+
+/* A trailing arrow that nudges toward where the button goes. */
+.button-arrow {
+  transition: transform 150ms var(--ease);
 }
 
 .section-title {
@@ -258,6 +280,8 @@ body {
   border-radius: 999px;
   border: 1px solid var(--outline-variant);
   background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
   padding: 0 1.25rem;
   font-size: 0.875rem;
   font-weight: 600;
@@ -268,7 +292,7 @@ body {
 }
 
 .nav-cv-link:hover {
-  border-color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 70%, var(--outline));
 }
 
 /* ── Hero background: a git graph of the branch flow (hero-graph.tsx) that
@@ -430,6 +454,12 @@ html:not(.js) .terminal-toggle {
   color: var(--primary);
 }
 
+@media (pointer: coarse) {
+  .link-arrow {
+    min-height: 44px;
+  }
+}
+
 .link-draw {
   padding-bottom: 1px;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
@@ -450,6 +480,10 @@ a:focus-visible .link-draw {
 
   .card-lift:hover {
     transform: translateY(-2px);
+  }
+
+  .button-primary:hover .button-arrow {
+    transform: translateY(2px);
   }
 
   a:hover .link-draw {
@@ -738,16 +772,159 @@ html:not(.js) .timeline-line {
     0 0 0 7px color-mix(in srgb, var(--primary) 45%, transparent);
 }
 
-/* ── CV modal ── */
-@keyframes modal-backdrop-in  { from { opacity: 0; }                                    to { opacity: 1; } }
-@keyframes modal-backdrop-out { from { opacity: 1; }                                    to { opacity: 0; } }
-@keyframes modal-card-in      { from { opacity: 0; transform: scale(0.95) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-@keyframes modal-card-out     { from { opacity: 1; transform: scale(1) translateY(0); } to { opacity: 0; transform: scale(0.95) translateY(8px); } }
+/* ── CV dialog (cv-download-modal.tsx): native <dialog>, enter and exit as CSS
+   transitions (@starting-style + allow-discrete; a browser without them just
+   skips the motion). ── */
+.cv-dialog {
+  width: min(100% - 2rem, 26rem);
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--outline-variant);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  color: var(--on-surface);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition:
+    opacity 220ms var(--ease),
+    transform 220ms var(--ease),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
 
-.modal-entering .modal-backdrop { animation: modal-backdrop-in  0.2s ease both; }
-.modal-leaving  .modal-backdrop { animation: modal-backdrop-out 0.2s ease both; }
-.modal-entering .modal-card     { animation: modal-card-in      0.2s ease both; }
-.modal-leaving  .modal-card     { animation: modal-card-out     0.2s ease both; }
+.cv-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .cv-dialog[open] {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+.cv-dialog::backdrop {
+  background: rgba(5, 6, 9, 0);
+  backdrop-filter: blur(0);
+  transition:
+    background-color 220ms var(--ease),
+    backdrop-filter 220ms var(--ease),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+
+.cv-dialog[open]::backdrop {
+  background: rgba(5, 6, 9, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+@starting-style {
+  .cv-dialog[open]::backdrop {
+    background: rgba(5, 6, 9, 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+.cv-dialog-panel {
+  padding: 1.5rem;
+  background: radial-gradient(120% 60% at 0% 0%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 60%);
+  border-radius: inherit;
+}
+
+.cv-dialog-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.cv-dialog-close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -0.375rem -0.375rem 0 0;
+  border-radius: 999px;
+  color: var(--on-surface-variant);
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.cv-dialog-close:hover {
+  background: var(--surface-variant);
+  color: var(--on-surface);
+}
+
+.cv-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 999px;
+  background: var(--surface-container-low);
+}
+
+.cv-option-code {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--surface-variant);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+
+.cv-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 0.875rem;
+  border: 1px solid var(--outline);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  transition:
+    background-color 150ms var(--ease),
+    border-color 150ms var(--ease),
+    transform 150ms var(--ease);
+}
+
+.cv-action:hover {
+  border-color: color-mix(in srgb, var(--primary) 70%, var(--outline));
+  background: var(--surface-variant);
+}
+
+.cv-action-primary {
+  padding: 0;
+  border-color: transparent;
+  background: var(--primary);
+  color: #140a03;
+}
+
+.cv-action-primary:hover {
+  border-color: transparent;
+  background: #fb8a3c;
+}
+
+.cv-action:active {
+  transform: scale(0.95);
+  transition-duration: 90ms;
+}
 
 /* ── Hero intro ──
    On load the name rises line by line out of a mask, then the role, the lead
@@ -810,6 +987,8 @@ html.js .hero-aside {
     stroke-dashoffset: 0;
   }
 
+  .cv-dialog,
+  .cv-dialog::backdrop,
   .zoom-img,
   .card-outline,
   .skill-icon,
@@ -825,7 +1004,8 @@ html.js .hero-aside {
   .button-primary:hover,
   .button-secondary:hover,
   .contact-link:hover,
-  .nav-cv-link:hover {
+  .nav-cv-link:hover,
+  .button-primary:hover .button-arrow {
     transform: none;
   }
 }
