@@ -1,10 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
 import { seedProjects } from "@/lib/projects/seed-projects"
 import { FeaturedChapters } from "@/components/featured-chapters"
-import { placeholderStyle, ProjectLinks, StackChips, StatusPill } from "@/components/project-parts"
+import { ProjectLinks, ProjectVisual, StackChips, StatusPill } from "@/components/project-parts"
 import { Reveal } from "@/components/motion/reveal"
 
 const PAGE_SIZE = 3
@@ -48,24 +47,9 @@ export function ProjectsSection() {
                   className={`card-outline card-lift flex flex-col overflow-hidden rounded-xl ${i >= PAGE_SIZE ? "card-enter" : ""}`}
                   key={project.id}
                 >
-                  {project.primaryImage ? (
-                    <div className="relative h-48 overflow-hidden border-b border-outline-variant bg-surface-variant">
-                      <Image
-                        alt={project.primaryImage.alt}
-                        className="zoom-img object-cover"
-                        fill
-                        sizes="(min-width: 1024px) 360px, 100vw"
-                        src={project.primaryImage.url}
-                      />
-                    </div>
-                  ) : (
-                    <div
-                      className="flex h-48 items-center justify-center border-b border-outline-variant"
-                      style={placeholderStyle}
-                    >
-                      <span className="font-mono text-lg font-semibold text-on-surface">{project.title}</span>
-                    </div>
-                  )}
+                  <div className="relative h-48 overflow-hidden border-b border-outline-variant bg-surface-variant">
+                    <ProjectVisual imgClassName="zoom-img" project={project} sizes="(min-width: 1024px) 360px, 100vw" />
+                  </div>
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-start justify-between gap-3">
                       <h4 className="min-w-0 text-xl font-semibold">{project.title}</h4>

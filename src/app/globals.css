@@ -547,6 +547,7 @@ a:focus-visible .link-draw {
 
 .chapter-inline-visual {
   aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--outline-variant);
 }
 
 .chapter-frame-wrap {
@@ -710,7 +711,11 @@ a:focus-visible .link-draw {
   transition: opacity 450ms var(--ease);
 }
 
-/* Reduced motion: the line stands fully drawn (overrides motion's inline scaleY). */
+/* No JS or reduced motion: the line stands fully drawn (overrides motion's inline scaleY). */
+html:not(.js) .timeline-line {
+  transform: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .timeline-line {
     transform: none !important;

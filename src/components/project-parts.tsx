@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react"
+import Image from "next/image"
 import type { Project } from "@/lib/projects/project"
 
 // Pieces shared by the featured chapters and the "Otros proyectos" grid.
@@ -9,11 +10,21 @@ const statusLabel: Record<string, string> = {
   private: "privado",
 }
 
-export const placeholderStyle: CSSProperties = {
+const placeholderStyle: CSSProperties = {
   backgroundColor: "var(--surface-variant)",
   backgroundImage:
     "radial-gradient(70% 70% at 30% 0%, rgba(249, 115, 22, 0.12), transparent 70%), radial-gradient(circle, var(--outline-variant) 1px, transparent 1.4px)",
   backgroundSize: "100% 100%, 22px 22px",
+}
+
+export function ProjectVisual({ project, sizes, imgClassName = "" }: { project: Project; sizes: string; imgClassName?: string }) {
+  return project.primaryImage ? (
+    <Image alt={project.primaryImage.alt} className={`object-cover ${imgClassName}`} fill sizes={sizes} src={project.primaryImage.url} />
+  ) : (
+    <div className="flex h-full items-center justify-center" style={placeholderStyle}>
+      <span className="font-mono text-lg font-semibold text-on-surface">{project.title}</span>
+    </div>
+  )
 }
 
 export function StatusPill({ status, className = "" }: { status: Project["status"]; className?: string }) {

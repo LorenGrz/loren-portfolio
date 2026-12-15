@@ -29,7 +29,7 @@ export function ExperienceTimeline({ items }: { items: readonly ExperienceItem[]
   const [reached, setReached] = useState(-1)
 
   // Lit = the line's tip (p of the list's real height) has passed the entry's dot.
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
+  useMotionValueEvent(line, "change", (p) => {
     const list = listRef.current
     if (!list) return
     const tip = p * list.offsetHeight

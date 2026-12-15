@@ -1,20 +1,9 @@
 "use client"
 
 import { useRef, useState } from "react"
-import Image from "next/image"
 import { motion, useMotionValueEvent, useScroll } from "motion/react"
 import type { Project } from "@/lib/projects/project"
-import { placeholderStyle, ProjectLinks, StackChips, StatusPill } from "@/components/project-parts"
-
-function ProjectVisual({ project, sizes }: { project: Project; sizes: string }) {
-  return project.primaryImage ? (
-    <Image alt={project.primaryImage.alt} className="object-cover" fill sizes={sizes} src={project.primaryImage.url} />
-  ) : (
-    <div className="flex h-full items-center justify-center" style={placeholderStyle}>
-      <span className="font-mono text-lg font-semibold text-on-surface">{project.title}</span>
-    </div>
-  )
-}
+import { ProjectLinks, ProjectVisual, StackChips, StatusPill } from "@/components/project-parts"
 
 /**
  * Featured projects (the CV's, in its order) as pinned chapters: on a wide
@@ -40,7 +29,7 @@ export function FeaturedChapters({ projects }: { projects: readonly Project[] })
         {projects.map((project, i) => (
           <li className="chapter" data-active={active === i} key={project.id}>
             <article className="chapter-card card-outline overflow-hidden rounded-2xl">
-              <div className="chapter-inline-visual relative overflow-hidden border-b border-outline-variant bg-surface-variant">
+              <div className="chapter-inline-visual relative overflow-hidden bg-surface-variant">
                 <ProjectVisual project={project} sizes="(min-width: 1024px) 480px, 92vw" />
               </div>
               <div className="chapter-body">
