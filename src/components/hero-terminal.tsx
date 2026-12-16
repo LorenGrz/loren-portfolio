@@ -65,7 +65,9 @@ export function HeroTerminal() {
         {`› ${prompt}. ${agents.map((a) => `${a.name}: ${a.task}`).join(". ")}. ${checks.join(", ")} y deploy en GitHub Pages: correctos.`}
       </p>
 
-      <div aria-hidden className="px-5 py-5 text-on-surface-variant">
+      {/* data-run appears with the first frame: until then CSS keeps the screen empty, so the
+          server's finished run never flashes before the first fill (globals.css). */}
+      <div aria-hidden className="terminal-screen px-5 py-5 text-on-surface-variant" data-run={frame === FULL ? undefined : ""}>
         <p>
           <span className="text-primary">›</span>{" "}
           <span className="text-on-surface">{prompt.slice(0, chars)}</span>

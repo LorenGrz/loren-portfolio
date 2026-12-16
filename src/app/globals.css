@@ -472,6 +472,13 @@ html.js .scroll-graph-line {
   }
 }
 
+/* With JS and motion the terminal starts empty and fills itself (hero-terminal.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .terminal-screen:not([data-run]) {
+    visibility: hidden;
+  }
+}
+
 .terminal-beat:not(.invisible) {
   animation: beat-in 260ms var(--ease) both;
 }
