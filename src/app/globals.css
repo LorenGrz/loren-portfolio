@@ -304,7 +304,7 @@ body {
   width: min(100%, 900px);
   height: 100%;
   pointer-events: none;
-  opacity: 0.45;
+  opacity: 0.65;
   mask-image: linear-gradient(to left, black 30%, transparent 85%);
   -webkit-mask-image: linear-gradient(to left, black 30%, transparent 85%);
 }
@@ -355,6 +355,73 @@ html.js .hero-graph .hero-graph-merge {
 
 @keyframes graph-draw {
   to { stroke-dashoffset: 0; }
+}
+
+/* ── Scroll graph (scroll-graph.tsx): the hero's git graph continued down the right margin,
+   one branch per section. HEAD follows the scroll; only where the margin has room. ── */
+.scroll-graph {
+  display: none;
+  position: absolute;
+  right: max(0px, calc((100vw - var(--container-container)) / 4 - 40px));
+  z-index: 1;
+  width: 80px;
+  pointer-events: none;
+}
+
+@media (min-width: 1280px) {
+  .scroll-graph {
+    display: block;
+  }
+}
+
+.scroll-graph svg {
+  overflow: visible;
+}
+
+.scroll-graph-line,
+.scroll-graph-route {
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.scroll-graph-line {
+  stroke: var(--outline);
+  opacity: 0.75;
+}
+
+.scroll-graph-route {
+  stroke: var(--primary);
+  opacity: 0.8;
+}
+
+.scroll-graph-commit {
+  fill: var(--background);
+  stroke: var(--outline);
+  stroke-width: 2;
+  transition: fill 200ms var(--ease), stroke 200ms var(--ease);
+}
+
+.scroll-graph-commit[data-done="true"] {
+  fill: var(--primary);
+  stroke: var(--primary);
+}
+
+.scroll-graph-head {
+  fill: var(--primary);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--primary) 70%, transparent));
+}
+
+.scroll-graph-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  fill: var(--primary);
+  opacity: 0;
+  transition: opacity 250ms var(--ease);
+}
+
+.scroll-graph [data-active="true"] .scroll-graph-label {
+  opacity: 1;
 }
 
 @keyframes commit-pop {
@@ -1336,7 +1403,9 @@ html.js .hero-aside {
   .timeline-item,
   .pindex-row,
   .pindex-frame-item,
-  html.js .pindex-links {
+  html.js .pindex-links,
+  .scroll-graph-commit,
+  .scroll-graph-label {
     transition: none;
   }
 
