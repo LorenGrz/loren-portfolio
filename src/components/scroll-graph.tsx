@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type CSSProperties } from "react"
-import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react"
+import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react"
 
 // The sections the rail follows, each drawn as a feature branch merged back with --no-ff.
 // The hero has no name and a second, parallel branch, like the graph it replaces from 1280px.
@@ -83,6 +83,7 @@ export function ScrollGraph() {
   const rail = useRef<HTMLDivElement>(null)
   const route = useRef<SVGPathElement>(null)
   const samples = useRef<Sample[]>([])
+  const entered = useRef(false)
   const [geometry, setGeometry] = useState<Geometry | null>(null)
   const [active, setActive] = useState(-1)
   const [headY, setHeadY] = useState(0)
@@ -162,7 +163,15 @@ export function ScrollGraph() {
     list.push({ x: last.x, y: last.y, l: end })
     samples.current = list
     sync()
-    smooth.jump(target.get())
+    // On first load HEAD runs down from the top of the graph to where the visitor is;
+    // after a resize it stays put.
+    if (entered.current || reduce) {
+      smooth.jump(target.get())
+    } else {
+      smooth.jump(0)
+      animate(smooth, target.get(), { duration: 1.6, ease: [0.65, 0, 0.35, 1], delay: 0.3 })
+    }
+    entered.current = true
     // eslint-disable-next-line react-hooks/exhaustive-deps -- sync and the motion values are stable for this purpose
   }, [geometry])
 
