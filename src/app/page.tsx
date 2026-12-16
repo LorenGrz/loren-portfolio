@@ -150,7 +150,7 @@ export default function Home() {
 
       <main id="top" className="relative pt-16">
         <ScrollGraph />
-        <section className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden">
+        <section className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden" id="inicio">
           <HeroGraph />
 
           <div className="relative mx-auto grid w-full max-w-container gap-10 px-page py-section lg:grid-cols-[1fr_460px] lg:items-center">

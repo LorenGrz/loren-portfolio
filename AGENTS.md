@@ -200,10 +200,11 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   JS no hay panel ni hoja y cada fila muestra sus links y nota; con
   `prefers-reduced-motion`, crossfade, hoja e indicador quedan quietos.
   Ninguna fila entra por scroll: solo el bloque entero usa `Reveal`.
-- Grafo de scroll (`scroll-graph.tsx`, 2026-12-16): el grafo git del hero
-  sigue por el margen derecho de toda la página, desde Sobre mí hasta
-  Contacto. Cada sección es una rama `feat/...` que sale de master y vuelve
-  con un merge. HEAD (el punto naranja) baja con el scroll (línea al 55% del
+- Grafo de scroll (`scroll-graph.tsx`, 2026-12-16): un solo grafo git
+  continuo por el margen derecho de toda la página, del hero (`#inicio`,
+  dos ramas sin nombre) hasta Contacto; desde 1280px con JS reemplaza al
+  `HeroGraph`, que queda solo para pantallas más chicas o sin JS. Cada
+  sección es una rama `feat/...` que sale de master y vuelve con un merge. HEAD (el punto naranja) baja con el scroll (línea al 55% del
   viewport, con `useSpring`) siguiendo la rama de la sección en pantalla.
   El recorrido detrás de HEAD se pinta de naranja, los commits que pasó se
   llenan y solo la rama activa muestra su nombre, en vertical. Mide las
