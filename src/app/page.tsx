@@ -102,12 +102,12 @@ const skillIcons: Record<string, { file: string; filter?: "ink" | "tone" }> = {
 
 const experience: readonly ExperienceItem[] = [
   {
-    role: "Full Stack Developer",
+    role: "Full Stack Developer y AI Engineer",
     company: "Reino Homecenter",
     period: "Nov 2026 - Presente",
     current: true,
     description:
-      "Desarrollo aplicaciones full-stack para Reino Homecenter, trabajando en equipo y de forma presencial.",
+      "Trabajo en el chatbot de la empresa y en sus aplicaciones internas, y contribuyo a crear skills, servidores MCP y sistemas RAG para sus agentes de IA, de desarrollo y comerciales.",
   },
   {
     role: "Instructor Universitario",
