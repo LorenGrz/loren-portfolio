@@ -187,8 +187,10 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   `lg` con JS, un panel sticky a la derecha (`.pindex-frame`) muestra la
   imagen de la fila bajo el mouse o el foco del teclado, con crossfade CSS
   (`.pindex-frame-item[data-active]`), arranca en la primera; esa fila
-  revela sus links y su `repositoryNote`, y un fondo `layoutId` de motion
-  viaja entre filas. El hover solo cuenta con puntero fino (`pointerType`
+  revela sus links (la `repositoryNote` solo aparece en la hoja), y un único
+  fondo detrás de toda la lista (`.pindex-indicator` dentro de `.pindex-rows`)
+  viaja a la fila activa; si viviera dentro de cada fila, al deslizarse
+  taparía la fila de arriba y sus chips parpadearían. El hover solo cuenta con puntero fino (`pointerType`
   mouse). Bajo `lg`, cada fila lleva una miniatura y al tocarla se abre una
   hoja inferior (`.project-sheet`, `<dialog>` nativo con `showModal()` como
   el del CV: foto grande, título, resumen completo, stack, nota y links); se
