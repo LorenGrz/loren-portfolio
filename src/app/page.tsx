@@ -206,8 +206,7 @@ export default function Home() {
                   otros más.
                 </p>
                 <p>
-                  Fuera del código juego al básquet y a los videojuegos. Del básquet me llevo el juego en equipo; de los
-                  videojuegos, la curiosidad por entender cómo está hecho lo que uso.
+                  Fuera del código juego al básquet y a los videojuegos.
                 </p>
               </div>
               <div className="mt-6 rounded-xl border border-outline-variant bg-surface p-5">
