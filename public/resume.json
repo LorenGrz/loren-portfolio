@@ -32,12 +32,14 @@
   "work": [
     {
       "name": "Reino Homecenter",
-      "position": "Full Stack Developer",
+      "position": "Full Stack Developer y AI Engineer",
       "startDate": "2026-11",
       "location": "Buenos Aires, Argentina",
-      "summary": "Desarrollo full-stack dentro del equipo de Reino Homecenter.",
+      "summary": "Full Stack Developer y AI Engineer: el chatbot de la empresa, sus aplicaciones internas y las herramientas de sus agentes de IA.",
       "highlights": [
-        "Desarrollo aplicaciones full-stack para Reino Homecenter, trabajando en equipo y de forma presencial"
+        "Trabajo en el desarrollo del chatbot de la empresa",
+        "Construyo aplicaciones internas full-stack para la empresa",
+        "Contribuyo a crear skills, servidores MCP y sistemas RAG para los agentes de IA de la empresa, tanto de desarrollo como comerciales"
       ]
     },
     {
@@ -113,12 +115,12 @@
         "Large Language Models (LLMs)",
         "Retrieval-Augmented Generation (RAG)",
         "Model Context Protocol (MCP)",
-        "Agentes y subagentes",
+        "Desarrollo asistido por agentes (Claude Code con subagentes)",
+        "Skills para agentes",
         "Spec-Driven Development (SDD)",
         "Amazon Bedrock",
         "Strands Agents",
-        "Google Gemini API",
-        "Claude Code"
+        "Google Gemini API"
       ]
     },
     {
@@ -200,7 +202,7 @@
         "AWS suite",
         "Strands Agents"
       ],
-      "url": "https://github.com/LorenGrz/Prioria"
+      "demo": "https://lorengrz.github.io/landing-prioria/"
     },
     {
       "name": "StudyQuest",
@@ -223,7 +225,8 @@
         "AWS Lightsail",
         "Docker"
       ],
-      "url": "https://github.com/LorenGrz/StudyQuest"
+      "url": "https://github.com/LorenGrz/StudyQuest",
+      "demo": "https://lorengrz.github.io/landing-studyquest/"
     },
     {
       "name": "OpenRuleta",
@@ -242,7 +245,8 @@
         "Tailwind CSS",
         "pnpm workspaces"
       ],
-      "url": "https://github.com/LorenGrz/OpenRuleta"
+      "url": "https://github.com/LorenGrz/OpenRuleta",
+      "demo": "https://lorengrz.github.io/landing-openruleta/"
     },
     {
       "name": "FraudDetector",
@@ -260,7 +264,8 @@
         "SQLite",
         "Plotly"
       ],
-      "url": "https://github.com/LorenGrz/FraudDetector"
+      "url": "https://github.com/LorenGrz/FraudDetector",
+      "demo": "https://lorengrz.github.io/landing-frauddetector/"
     }
   ],
   "languages": [
@@ -281,5 +286,13 @@
       "transport": "Movilidad propia y licencia de conducir vigente",
       "availability": "Disponibilidad inmediata: presencial, híbrido o remoto"
     }
-  }
+  },
+  "moreProjects": [
+    "Anotador de truco",
+    "ImpostorGame",
+    "MecanografiaGame",
+    "HumanDetector",
+    "ServerlessScanner",
+    "Disfrazate"
+  ]
 }

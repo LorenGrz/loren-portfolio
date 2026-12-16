@@ -68,6 +68,10 @@ client-side sobre HTML/JS estáticos.
   `msdanyg/ats-resume-skill`): una sola columna, sin tablas, skills como líneas
   `Categoría: a, b, c`, experiencia apilada Título / Empresa / Fechas, fechas
   `Mon YYYY`, bullets `•` como texto. No reintroducir columnas ni tablas.
+  Cada proyecto lleva `demo` (su landing, va como link principal) y `url`
+  (el repo, línea "Código:"; Prioria no la tiene porque el repo es
+  privado); `moreProjects` cierra Proyectos con una línea de nombres y el
+  link al portfolio. En Windows: `CHROME_PATH=<chrome.exe> pnpm cv`.
   Verificar con `pdftotext public/Lorenzo-Graizzaro-CV-ES.pdf -` que el texto
   salga en orden. `description` de cada proyecto no se imprime (solo stack +
   highlights) para no pasar de 2 páginas.
@@ -259,7 +263,10 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   sincronización 2026-11-03; el puesto de Vendedor en Panda Distribuidora no
   se muestra a propósito); los bullets se reescribieron
   orientados a resultados (2026-10-15) y `page.tsx` usa la misma redacción.
-  El bullet de Reino Homecenter es genérico: LinkedIn no trae descripción.
+  Reino Homecenter (2026-12-16, contado por Loren): Full Stack Developer y
+  AI Engineer; chatbot de la empresa, aplicaciones internas y skills, MCP y
+  RAG para sus agentes de desarrollo y comerciales. LinkedIn todavía no lo
+  tiene: pasarlo a mano.
   Contacto: son 3 links (Email, GitHub, LinkedIn; se sacó LeetCode el
   2026-11-03) y las grillas de Contacto y del menú mobile se adaptan a
   cualquier cantidad (el último botón impar ocupa el ancho completo).

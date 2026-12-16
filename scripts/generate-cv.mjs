@@ -12,7 +12,7 @@
  * Usage:
  *   node scripts/generate-cv.mjs <input.json> <output.pdf>
  *
- * Requires: puppeteer-core, system Chromium at /usr/bin/chromium
+ * Requires: puppeteer-core, system Chromium at /usr/bin/chromium (or CHROME_PATH)
  */
 
 import puppeteer from "puppeteer-core";
@@ -35,6 +35,8 @@ const labels = isEnglish
       summary: "Professional Summary",
       skills: "Skills",
       projects: "Projects",
+      code: "Code",
+      moreProjects: "More projects",
       work: "Work Experience",
       education: "Education",
       additional: "Additional Information",
@@ -47,6 +49,8 @@ const labels = isEnglish
       summary: "Perfil profesional",
       skills: "Habilidades",
       projects: "Proyectos",
+      code: "Código",
+      moreProjects: "Más proyectos",
       work: "Experiencia laboral",
       education: "Educación",
       additional: "Información adicional",
@@ -83,6 +87,12 @@ function renderSkills(skills) {
     .join("");
 }
 
+// One closing line after the projects: the rest, named, with the portfolio as the place to see them.
+function renderMoreProjects(names) {
+  if (!names?.length) return ""
+  return `<p class="entry-stack more-projects"><strong>${labels.moreProjects}:</strong> ${escapeHtml(names.join(", "))} (lorengrz.github.io)</p>`
+}
+
 function renderProjects(projects) {
   return (projects || [])
     .map(
@@ -90,9 +100,10 @@ function renderProjects(projects) {
       <div class="entry">
         <div class="entry-head">
           <span class="entry-title">${escapeHtml(p.name)}</span>
-          ${p.url ? `<span class="entry-meta">${escapeHtml(stripProtocol(p.url))}</span>` : ""}
+          ${p.demo || p.url ? `<span class="entry-meta">${escapeHtml(stripProtocol(p.demo || p.url))}</span>` : ""}
         </div>
         ${p.keywords?.length ? `<p class="entry-stack">Stack: ${escapeHtml(p.keywords.join(", "))}</p>` : ""}
+        ${p.demo && p.url ? `<p class="entry-stack">${labels.code}: ${escapeHtml(stripProtocol(p.url))}</p>` : ""}
         ${bulletList(p.highlights)}
       </div>`,
     )
@@ -251,7 +262,7 @@ ${b.label ? `<p class="cv-label">${escapeHtml(b.label)}</p>` : ""}
 
 ${section(labels.summary, `<p class="summary-text">${escapeHtml(b.summary)}</p>`)}
 ${section(labels.education, renderEducation(resume.education))}
-${section(labels.projects, renderProjects(resume.projects))}
+${section(labels.projects, renderProjects(resume.projects) + renderMoreProjects(resume.moreProjects))}
 ${section(labels.work, renderWork(resume.work), "keep-together")}
 ${section(labels.skills, renderSkills(resume.skills))}
 ${section(labels.additional, renderAdditional(resume))}
@@ -260,7 +271,7 @@ ${section(labels.additional, renderAdditional(resume))}
 </html>`;
 
 const browser = await puppeteer.launch({
-  executablePath: "/usr/bin/chromium",
+  executablePath: process.env.CHROME_PATH ?? "/usr/bin/chromium",
   args: ["--no-sandbox", "--disable-setuid-sandbox"],
 });
 
