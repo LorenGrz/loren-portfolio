@@ -148,7 +148,8 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   - Hero: el `HeroGraph` (`hero-graph.tsx`) se dibuja al cargar
     (`pathLength="1"` + `stroke-dashoffset`), el h1 sube línea por línea
     desde una máscara (`.hero-line`) y la terminal (`hero-terminal.tsx`)
-    tipea el prompt y los agentes en loop, con botón de pausa (WCAG 2.2.2).
+    tipea el prompt y los agentes en loop, sin botón de pausa (Loren pidió
+    sacarlo el 2026-12-16; con `prefers-reduced-motion` queda quieta).
     Las entradas del hero son CSS condicionado a `html.js`.
   - Reveal por sección (`components/motion/reveal.tsx`): cada bloque sube
     16px una sola vez al entrar; nunca card por card.

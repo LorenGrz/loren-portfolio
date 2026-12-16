@@ -26,15 +26,14 @@ const FULL: Frame = { chars: prompt.length, beat: BEATS }
  * agent and check appears, holds, and starts again. The server renders the
  * finished run (no JS: all of it shows); hidden beats keep their space
  * (visibility, not removal), so the box never changes height. Screen readers
- * get the full text once, not the animation. A pause button stops the loop.
+ * get the full text once, not the animation.
  */
 export function HeroTerminal() {
   const reduce = useReducedMotion()
   const [frame, setFrame] = useState<Frame>(FULL)
-  const [paused, setPaused] = useState(false)
 
   useEffect(() => {
-    if (reduce || paused) return
+    if (reduce) return
     let timer: ReturnType<typeof setTimeout>
     const step = (f: Frame) => {
       setFrame(f)
@@ -44,9 +43,9 @@ export function HeroTerminal() {
     }
     timer = setTimeout(() => step({ chars: 0, beat: 0 }), START_MS)
     return () => clearTimeout(timer)
-  }, [reduce, paused])
+  }, [reduce])
 
-  const { chars, beat } = paused || reduce ? FULL : frame
+  const { chars, beat } = reduce ? FULL : frame
   const shown = (b: number) => (beat > b ? "" : "invisible")
   const typing = chars < prompt.length
 
@@ -57,16 +56,6 @@ export function HeroTerminal() {
         <span className="h-2.5 w-2.5 rounded-full bg-outline" />
         <span className="h-2.5 w-2.5 rounded-full bg-outline" />
         <span className="ml-2.5 text-xs text-on-surface-variant">~/projects/portfolio</span>
-        {/* Always rendered (server and client agree); CSS hides it without JS or under reduced motion. */}
-        <button
-          aria-label={paused ? "Reanudar animación de la terminal" : "Pausar animación de la terminal"}
-          aria-pressed={paused}
-          className="terminal-toggle ml-auto"
-          onClick={() => setPaused((p) => !p)}
-          type="button"
-        >
-          <span className="material-symbols-outlined text-base leading-none">{paused ? "play_arrow" : "pause"}</span>
-        </button>
       </div>
 
       <p className="sr-only">

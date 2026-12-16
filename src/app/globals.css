@@ -472,33 +472,6 @@ html.js .scroll-graph-line {
   }
 }
 
-.terminal-toggle {
-  display: flex;
-  height: 28px;
-  width: 28px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  color: var(--on-surface-variant);
-  transition: color 150ms var(--ease), background-color 150ms var(--ease);
-}
-
-html:not(.js) .terminal-toggle {
-  display: none;
-}
-
-/* Under reduced motion the terminal stands still, so there is nothing to pause. */
-@media (prefers-reduced-motion: reduce) {
-  .terminal-toggle {
-    display: none;
-  }
-}
-
-.terminal-toggle:hover {
-  color: var(--on-surface);
-  background: var(--surface-variant);
-}
-
 .terminal-beat:not(.invisible) {
   animation: beat-in 260ms var(--ease) both;
 }
