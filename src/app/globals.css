@@ -862,7 +862,6 @@ a:focus-visible .link-draw {
     z-index: -1;
     border-radius: 0.875rem;
     background: var(--surface);
-    box-shadow: inset 2px 0 0 var(--primary);
   }
 
   html.js .pindex-row[data-active="true"] {
