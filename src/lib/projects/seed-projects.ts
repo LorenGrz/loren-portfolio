@@ -17,7 +17,7 @@ export const seedProjects = [
     images: [
       {
         url: "/anotadortruco-cover.jpg",
-        alt: "Naipes de la baraja española sobre un paño verde: cincos, seises y sietes de copas y bastos, con sus sotas, caballos y reyes.",
+        alt: "Celular con el Anotador de truco en el tema Papel: Nos 9, Ellos 6, los puntos anotados con fósforos en cuadrados de cinco.",
       },
     ],
     createdAt: new Date("2026-12-15T00:00:00.000Z").toISOString(),
@@ -48,7 +48,7 @@ export const seedProjects = [
     images: [
       {
         url: "/impostorgame-cover.jpg",
-        alt: "Un grupo de amigos alrededor de una mesa redonda con mantel amarillo, con los celulares en la mano.",
+        alt: "Celular con ImpostorGame mostrando la carta roja \"Sos el impostor\" con la pista Puerta.",
       },
     ],
     createdAt: new Date("2026-12-15T00:00:00.000Z").toISOString(),
@@ -70,7 +70,7 @@ export const seedProjects = [
     images: [
       {
         url: "/mecanografiagame-cover.jpg",
-        alt: "Dos manos escribiendo sobre un teclado blanco, en un escritorio de madera.",
+        alt: "MecanografiaGame en modo texto: una frase a medio tipear sobre el teclado en pantalla con la próxima tecla encendida y las manos guía.",
       },
     ],
     createdAt: new Date("2026-12-15T00:00:00.000Z").toISOString(),

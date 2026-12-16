@@ -48,9 +48,10 @@ client-side sobre HTML/JS estáticos.
   y pushear a `master`. No hay carga dinámica ni base de datos real en runtime.
 - Imágenes: `ContentCreator` y `HumanDetector` usan capturas reales en
   `public/` y Disfrazate su portada (`public/disfrazate-cover.jpg`); los 3
-  juegos (Anotador de truco, ImpostorGame, MecanografiaGame) usan fotos de
-  stock temáticas de Wikimedia Commons (CC0, buscadas con `photos.mjs search`
-  de taste) en `public/<id>-cover.jpg`, 1200px de ancho; el resto usa
+  juegos (Anotador de truco, ImpostorGame, MecanografiaGame) usan una captura
+  real del juego compuesta a 1200x800 en `public/<id>-cover.jpg` (los de
+  celular, en un marco inclinado sobre la misma captura desenfocada; las
+  capturas salen de sus landings); el resto usa
   Unsplash (dominio permitido en `next.config.ts`).
   `images: []` en un proyecto cae a un placeholder con el nombre.
 
