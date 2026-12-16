@@ -177,8 +177,11 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   a mitad de pantalla (`useScroll`), con barra de progreso, mientras los
   textos scrollean nativo; el resto se atenúa. El cambio de imagen es CSS
   (`.chapter-frame-item[data-active]`), sin `opacity:0` en línea. En mobile
-  los capítulos se apilan como cards con su propia imagen (bajo `lg`: foto
-  3:2 en celular y 2:1 en tablet, 2.5rem entre proyectos, links de 44px);
+  los capítulos son cards con su propia imagen en un carrusel horizontal
+  (2026-12-16, pedido de Loren: scroll-snap CSS, la card siguiente asoma,
+  borde a borde de la pantalla; bajo `lg`: foto 3:2 en celular y 2:1 en
+  tablet, links de 44px). Otros proyectos usa el mismo carrusel bajo `lg`,
+  cada fila como card con su miniatura arriba;
   en desktop sin JS o con `prefers-reduced-motion`, cards partidas imagen |
   texto. El modo fijado vive en CSS bajo `html.js` + `(prefers-reduced-motion:
   no-preference)` (no en utilities `lg:`) para que los fallbacks no hereden

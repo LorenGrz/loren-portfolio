@@ -909,6 +909,59 @@ a:focus-visible .link-draw {
   }
 }
 
+/* ── Projects below lg: featured chapters and other projects each swipe sideways in one
+   row (scroll-snap), the next card peeking, so the section is one height instead of a
+   long stack. The rows bleed to the screen edges and snap to the page margin. ── */
+@media (max-width: 1023px) {
+  .chapters-steps,
+  .pindex-list {
+    flex-direction: row;
+    gap: 1rem;
+    margin-inline: calc(-1 * var(--spacing-page));
+    padding-inline: var(--spacing-page);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--spacing-page);
+    scrollbar-width: none;
+  }
+
+  .chapters-steps::-webkit-scrollbar,
+  .pindex-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chapter {
+    display: flex;
+    flex: 0 0 min(86%, 28rem);
+    scroll-snap-align: start;
+  }
+
+  .chapter-card {
+    width: 100%;
+  }
+
+  .pindex-list {
+    display: flex;
+    border-bottom: 0;
+  }
+
+  .pindex-row {
+    flex: 0 0 min(72%, 18rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid var(--outline-variant);
+    border-radius: 1rem;
+    background: var(--surface);
+    scroll-snap-align: start;
+  }
+
+  .pindex-thumb {
+    aspect-ratio: 3 / 2;
+  }
+}
+
 /* Desktop with JS: list and sticky panel side by side. */
 @media (min-width: 1024px) {
   html.js .pindex {
