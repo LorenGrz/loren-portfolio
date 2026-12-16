@@ -13,10 +13,11 @@ const checks = ["pnpm lint", "typecheck", "build"] as const
 
 // Beats after the prompt: 3 agents, 3 checks, the deploy line, the idle caret.
 const BEATS = agents.length + checks.length + 2
-// One run of the loop (typing, beats and the hold on the finished run) lasts 30 s.
+// One run of the loop lasts 30 s: the run plays at its normal pace, then the finished
+// terminal holds with the caret blinking for the rest.
 const CYCLE_MS = 30000
-const TYPE_MS = 90
-const BEAT_MS = 2000
+const TYPE_MS = 32
+const BEAT_MS = 420
 const HOLD_MS = CYCLE_MS - prompt.length * TYPE_MS - BEATS * BEAT_MS
 const START_MS = 900
 
