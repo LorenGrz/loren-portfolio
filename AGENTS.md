@@ -206,6 +206,8 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   `HeroGraph`, que queda solo para pantallas más chicas o sin JS. Cada
   sección es una rama `feat/...` que sale de master y vuelve con un merge. HEAD (el punto naranja) baja con el scroll (línea al 55% del
   viewport, con `useSpring`) siguiendo la rama de la sección en pantalla.
+  Al abrir la página, HEAD baja una vez desde arriba del grafo hasta la
+  posición actual (1.6s; quieto con `prefers-reduced-motion`).
   El recorrido detrás de HEAD se pinta de naranja, los commits que pasó se
   llenan y solo la rama activa muestra su nombre, en vertical. Mide las
   secciones reales con `ResizeObserver`, así que se arma después de montar
