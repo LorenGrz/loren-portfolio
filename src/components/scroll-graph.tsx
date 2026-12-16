@@ -20,7 +20,8 @@ const OFFSET = 28 // how far a branch runs from the trunk
 const CURVE = 48 // height of a fork or merge curve
 const INSET = 96 // fork below a section's top, merge above its bottom
 const COMMITS = 3 // commits drawn on each branch
-const HEAD_LINE = 0.55 // HEAD sits at this fraction of the viewport height
+// HEAD sits at this fraction of the viewport height; the experience timeline grows to the same line.
+export const HEAD_LINE = 0.55
 
 // route: HEAD travels this branch (the twin is drawn beside it, off the route).
 type Branch = { fork: number; merge: number; x: number; branch: string; commits: number[]; route: boolean }
@@ -83,7 +84,11 @@ export function ScrollGraph() {
   const rail = useRef<HTMLDivElement>(null)
   const route = useRef<SVGPathElement>(null)
   const samples = useRef<Sample[]>([])
-  const entered = useRef(false)
+  // wait: before the page has loaded and scrolled to where the visitor is; glide: HEAD runs
+  // there from the top; live: HEAD follows the scroll through the spring.
+  const phase = useRef<"wait" | "glide" | "live">("wait")
+  const glideTo = useRef(0)
+  const glider = useRef<ReturnType<typeof animate> | null>(null)
   const [geometry, setGeometry] = useState<Geometry | null>(null)
   const [active, setActive] = useState(-1)
   const [headY, setHeadY] = useState(0)
@@ -115,10 +120,10 @@ export function ScrollGraph() {
   })
 
   // Scroll position → the route length whose point sits on the HEAD line.
-  const sync = () => {
+  const place = (): number | null => {
     const el = rail.current
     const list = samples.current
-    if (!el || list.length === 0) return
+    if (!el || list.length === 0) return null
     const y = window.scrollY + window.innerHeight * HEAD_LINE - (el.getBoundingClientRect().top + window.scrollY)
     let lo = 0
     let hi = list.length - 1
@@ -129,7 +134,34 @@ export function ScrollGraph() {
     }
     // At the bottom of the page the last sections can never reach the HEAD line: finish the route.
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
-    target.set(atBottom ? list[list.length - 1].l : y <= 0 ? 0 : list[lo].l)
+    return atBottom ? list[list.length - 1].l : y <= 0 ? 0 : list[lo].l
+  }
+
+  // One tween from where HEAD is to `to`; a scroll mid-glide retargets it with an ease-out,
+  // so HEAD keeps moving instead of stopping and starting again.
+  const glide = (to: number, first: boolean) => {
+    glideTo.current = to
+    glider.current?.stop()
+    const distance = Math.abs(to - smooth.get())
+    const duration = first ? Math.min(2.4, Math.max(1.2, 0.9 + distance / 4000)) : Math.min(1, 0.4 + distance / 6000)
+    glider.current = animate(smooth, to, {
+      duration,
+      ease: first ? [0.45, 0, 0.2, 1] : [0.22, 1, 0.36, 1],
+      onComplete: () => {
+        phase.current = "live"
+        target.jump(to)
+      },
+    })
+  }
+
+  const sync = () => {
+    const l = place()
+    if (l === null || phase.current === "wait") return
+    if (phase.current === "glide") {
+      if (Math.abs(l - glideTo.current) > 2) glide(l, false)
+      return
+    }
+    target.set(l)
   }
 
   useMotionValueEvent(scrollY, "change", sync)
@@ -162,16 +194,32 @@ export function ScrollGraph() {
     const last = path.getPointAtLength(end)
     list.push({ x: last.x, y: last.y, l: end })
     samples.current = list
-    sync()
-    // On first load HEAD runs down from the top of the graph to where the visitor is;
-    // after a resize it stays put.
-    if (entered.current || reduce) {
-      smooth.jump(target.get())
-    } else {
-      smooth.jump(0)
-      animate(smooth, target.get(), { duration: 1.6, ease: [0.65, 0, 0.35, 1], delay: 0.3 })
+    if (phase.current !== "wait" || reduce) {
+      // After a resize, or with reduced motion, HEAD just takes its place.
+      phase.current = phase.current === "glide" ? "glide" : "live"
+      const l = place() ?? 0
+      if (phase.current === "glide") glide(l, false)
+      else {
+        target.jump(l)
+        smooth.jump(l)
+      }
+      return
     }
-    entered.current = true
+    // First load: once the page has loaded and the browser has restored the scroll (or followed
+    // the link's #section), HEAD runs down from the top of the graph to where the visitor is.
+    let cancelled = false
+    const start = () =>
+      requestAnimationFrame(() => {
+        if (cancelled || phase.current !== "wait") return
+        phase.current = "glide"
+        glide(place() ?? 0, true)
+      })
+    if (document.readyState === "complete") start()
+    else window.addEventListener("load", start, { once: true })
+    return () => {
+      cancelled = true
+      window.removeEventListener("load", start)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- sync and the motion values are stable for this purpose
   }, [geometry])
 

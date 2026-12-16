@@ -2,7 +2,9 @@
 
 import { useRef, useState } from "react"
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react"
+import { HEAD_LINE } from "@/components/scroll-graph"
 
+// The line's tip stays on the scroll graph's HEAD line, so both orange dots share a height.
 // The dot sits 0.4rem below the top of its entry (.timeline-dot in globals.css).
 const DOT_OFFSET = 6
 
@@ -23,7 +25,7 @@ export type ExperienceItem = {
 export function ExperienceTimeline({ items }: { items: readonly ExperienceItem[] }) {
   const listRef = useRef<HTMLOListElement>(null)
   const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 70%", "end 55%"] })
+  const { scrollYProgress } = useScroll({ target: listRef, offset: [`start ${HEAD_LINE * 100}%`, `end ${HEAD_LINE * 100}%`] })
   const line = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 })
   // -1 on the server and before the first scroll event: every entry stays lit.
   const [reached, setReached] = useState(-1)
