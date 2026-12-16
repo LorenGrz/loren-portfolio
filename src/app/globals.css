@@ -362,9 +362,9 @@ html.js .hero-graph .hero-graph-merge {
 .scroll-graph {
   display: none;
   position: absolute;
-  right: max(0px, calc((100vw - var(--container-container)) / 4 - 40px));
+  right: max(0px, calc((100vw - var(--container-container)) / 4 - 48px));
   z-index: 1;
-  width: 80px;
+  width: 96px;
   pointer-events: none;
 }
 
@@ -372,6 +372,19 @@ html.js .hero-graph .hero-graph-merge {
   .scroll-graph {
     display: block;
   }
+
+  /* From here the scroll graph runs through the hero too, so the hero's own graph steps aside. */
+  html.js .hero-graph {
+    display: none;
+  }
+}
+
+/* Draw-on, like the hero graph: every line has pathLength="1". */
+html.js .scroll-graph-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: graph-draw 1.4s var(--ease-io) forwards;
+  animation-delay: calc(0.1s + var(--i, 0) * 0.15s);
 }
 
 .scroll-graph svg {
@@ -1385,6 +1398,7 @@ html.js .hero-aside {
   html.js .hero-graph .hero-graph-trunk,
   html.js .hero-graph .hero-graph-branch,
   html.js .hero-graph .hero-graph-commit,
+  html.js .scroll-graph-line,
   .terminal-beat:not(.invisible),
   #mobile-menu {
     animation: none;
