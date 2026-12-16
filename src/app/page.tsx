@@ -3,6 +3,7 @@ import { CVDownloadModal } from "@/components/cv-download-modal";
 import { SiteHeader } from "@/components/site-header";
 import { ProjectsSection } from "@/components/projects-section";
 import { HeroGraph } from "@/components/hero-graph";
+import { ScrollGraph } from "@/components/scroll-graph";
 import { HeroTerminal } from "@/components/hero-terminal";
 import { ExperienceTimeline, type ExperienceItem } from "@/components/experience-timeline";
 import { Reveal } from "@/components/motion/reveal";
@@ -147,7 +148,8 @@ export default function Home() {
     <>
       <SiteHeader />
 
-      <main id="top" className="pt-16">
+      <main id="top" className="relative pt-16">
+        <ScrollGraph />
         <section className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden">
           <HeroGraph />
 

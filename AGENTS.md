@@ -200,6 +200,18 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   JS no hay panel ni hoja y cada fila muestra sus links y nota; con
   `prefers-reduced-motion`, crossfade, hoja e indicador quedan quietos.
   Ninguna fila entra por scroll: solo el bloque entero usa `Reveal`.
+- Grafo de scroll (`scroll-graph.tsx`, 2026-12-16): el grafo git del hero
+  sigue por el margen derecho de toda la página, desde Sobre mí hasta
+  Contacto. Cada sección es una rama `feat/...` que sale de master y vuelve
+  con un merge. HEAD (el punto naranja) baja con el scroll (línea al 55% del
+  viewport, con `useSpring`) siguiendo la rama de la sección en pantalla.
+  El recorrido detrás de HEAD se pinta de naranja, los commits que pasó se
+  llenan y solo la rama activa muestra su nombre, en vertical. Mide las
+  secciones reales con `ResizeObserver`, así que se arma después de montar
+  y es decorativo (`aria-hidden`). Se ve solo desde 1280px, donde el margen
+  tiene lugar; al fondo de la página completa el recorrido.
+- Texto: siempre menos texto (regla de Loren, 2026-12-16). Nada de
+  descripciones, leyendas ni notas decorativas: solo texto útil.
 - Skills: mantiene la organización en categorías (no bento); cada tecnología
   es un tile `.skill-tile` con su logo real a color (SVG CC0 locales en
   `public/icons/`, bajados con `icons.mjs` de taste-skill; procedencia en
