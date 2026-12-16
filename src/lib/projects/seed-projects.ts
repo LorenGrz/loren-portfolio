@@ -224,8 +224,8 @@ export const seedProjects = [
     featured: true, // destacado en el CV
     images: [
       {
-        url: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80",
-        alt: "Pantalla de smartphone con burbujas de notificación, representando una app de priorización de notificaciones con IA.",
+        url: "/prioria-cover.jpg",
+        alt: "Celular con Prioria mostrando la escucha activa, la última alerta crítica y el resumen del día.",
       },
     ],
     createdAt: new Date("2026-08-04T00:00:00.000Z").toISOString(),
@@ -277,8 +277,8 @@ export const seedProjects = [
     featured: true, // destacado en el CV
     images: [
       {
-        url: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80",
-        alt: "Laptop mostrando una interfaz de aprendizaje para una plataforma de estudio online.",
+        url: "/studyquest-cover.jpg",
+        alt: "Celular con StudyQuest mostrando Party Discovery: una sala de Redes de Computadoras para sumarse a estudiar.",
       },
     ],
     createdAt: new Date("2026-06-01T00:00:00.000Z").toISOString(),

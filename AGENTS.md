@@ -51,7 +51,9 @@ client-side sobre HTML/JS estáticos.
   juegos (Anotador de truco, ImpostorGame, MecanografiaGame) usan una captura
   real del juego compuesta a 1200x800 en `public/<id>-cover.jpg` (los de
   celular, en un marco inclinado sobre la misma captura desenfocada; las
-  capturas salen de sus landings); el resto usa
+  capturas salen de sus landings). Prioria y StudyQuest (2026-12-16) usan
+  una captura real de su app en un celular inclinado, 1600x1000 sobre un
+  degradado con su color (`public/<id>-cover.jpg`). El resto usa
   Unsplash (dominio permitido en `next.config.ts`).
   `images: []` en un proyecto cae a un placeholder con el nombre.
 
