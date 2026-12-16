@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useRef, useState, type PointerEvent } from "react"
+import { useEffect, useId, useRef, useState, type PointerEvent } from "react"
 import { flushSync } from "react-dom"
 import { animate, motion, MotionConfig, useDragControls, useMotionValue, useReducedMotion, type PanInfo } from "motion/react"
 import type { Project } from "@/lib/projects/project"
@@ -30,6 +30,22 @@ export function ProjectIndex({ projects }: { projects: readonly Project[] }) {
   const y = useMotionValue(0)
   const drag = useDragControls()
   const reduce = useReducedMotion()
+  const list = useRef<HTMLUListElement>(null)
+  const [bar, setBar] = useState<{ top: number; height: number } | null>(null)
+
+  // One highlight layer behind the whole list follows the active row. A layer inside each row
+  // would paint over the row above it while it slides, making that row's chips flicker.
+  useEffect(() => {
+    const ul = list.current
+    if (!ul) return
+    // ResizeObserver also fires once on observe, which gives the first measure.
+    const observer = new ResizeObserver(() => {
+      const row = ul.children[active]
+      if (row instanceof HTMLElement) setBar({ top: row.offsetTop, height: row.offsetHeight })
+    })
+    observer.observe(ul)
+    return () => observer.disconnect()
+  }, [active])
 
   const openSheet = (i: number) => {
     const dialog = sheet.current
@@ -67,7 +83,17 @@ export function ProjectIndex({ projects }: { projects: readonly Project[] }) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="pindex">
-        <ul className="pindex-list">
+        <div className="pindex-rows">
+        {bar ? (
+          <motion.span
+            animate={{ y: bar.top, height: bar.height }}
+            aria-hidden
+            className="pindex-indicator"
+            initial={false}
+            transition={{ duration: reduce ? 0 : 0.25, ease: EASE }}
+          />
+        ) : null}
+        <ul className="pindex-list" ref={list}>
           {projects.map((project, i) => (
             <li
               className="pindex-row"
@@ -76,7 +102,6 @@ export function ProjectIndex({ projects }: { projects: readonly Project[] }) {
               onFocus={() => setActive(i)}
               onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
             >
-              {active === i ? <motion.span aria-hidden className="pindex-indicator" layoutId="pindex-indicator" /> : null}
               <div aria-hidden className="pindex-thumb">
                 <ProjectVisual project={project} sizes="96px" />
               </div>
@@ -99,11 +124,11 @@ export function ProjectIndex({ projects }: { projects: readonly Project[] }) {
                     <ProjectLinks project={project} />
                   </div>
                 </div>
-                {project.repositoryNote ? <p className="pindex-note">{project.repositoryNote}</p> : null}
               </div>
             </li>
           ))}
         </ul>
+        </div>
 
         <div aria-hidden className="pindex-preview">
           <div className="pindex-frame">

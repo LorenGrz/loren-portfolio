@@ -805,14 +805,9 @@ a:focus-visible .link-draw {
   gap: 1.25rem;
 }
 
-.pindex-note {
-  margin-top: 0.5rem;
-  overflow: hidden;
-  font-size: 0.75rem;
-  line-height: 1.25rem;
-  color: var(--on-surface-variant);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.pindex-rows {
+  position: relative;
+  isolation: isolate;
 }
 
 .pindex-indicator,
@@ -822,8 +817,7 @@ a:focus-visible .link-draw {
 
 /* Phones with JS: the sheet carries the links and the note. */
 @media (max-width: 1023px) {
-  html.js .pindex-links,
-  html.js .pindex-note {
+  html.js .pindex-links {
     display: none;
   }
 
@@ -858,7 +852,9 @@ a:focus-visible .link-draw {
   html.js .pindex-indicator {
     display: block;
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    left: 0;
     z-index: -1;
     border-radius: 0.875rem;
     background: var(--surface);
@@ -872,14 +868,12 @@ a:focus-visible .link-draw {
     border-top-color: transparent;
   }
 
-  html.js .pindex-links,
-  html.js .pindex-note {
+  html.js .pindex-links {
     opacity: 0;
     transition: opacity 150ms var(--ease);
   }
 
-  html.js .pindex-row[data-active="true"] .pindex-links,
-  html.js .pindex-row[data-active="true"] .pindex-note {
+  html.js .pindex-row[data-active="true"] .pindex-links {
     opacity: 1;
   }
 }
@@ -1342,8 +1336,7 @@ html.js .hero-aside {
   .timeline-item,
   .pindex-row,
   .pindex-frame-item,
-  html.js .pindex-links,
-  html.js .pindex-note {
+  html.js .pindex-links {
     transition: none;
   }
 

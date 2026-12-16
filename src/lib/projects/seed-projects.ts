@@ -9,7 +9,7 @@ export const seedProjects = [
       "Resuelve llevar la cuenta en una partida de truco: anota con fósforos en cuadros de cinco, a 15 o a 30 con malas y buenas, y tiene el reglamento completo a mano. Se abre desde el link, se instala en el celular y anda sin conexión.",
     description:
       "App Next.js 16 con export estático en GitHub Pages, sin backend: la partida y la configuración viven en localStorage. Un service worker escrito a mano la deja instalable y usable sin conexión. La lógica de puntaje es pura y vive en lib/, separada de la UI en components/, con tests unitarios y de componentes en Vitest y Testing Library. El tamaño de los cuadros sale del alto que queda en pantalla, así una columna de 30 puntos entra entera en celulares chicos, y el diseño gira alrededor de los fósforos, con dos temas cálidos.",
-    stack: ["React/Next.js", "TypeScript", "Tailwind", "Service Worker", "Vitest", "Testing Library", "pnpm"],
+    stack: ["React/Next.js", "TypeScript", "Service Worker", "Vitest", "Testing Library", "pnpm"],
     githubUrl: "https://github.com/LorenGrz/AnotadorTruco",
     liveUrl: "https://lorengrz.github.io/landing-anotadortruco/",
     status: "completed",
@@ -34,7 +34,6 @@ export const seedProjects = [
     stack: [
       "React/Next.js",
       "TypeScript",
-      "Tailwind",
       "Service Worker",
       "Vitest",
       "Testing Library",
@@ -62,7 +61,7 @@ export const seedProjects = [
       "Resuelve practicar mecanografía en el teclado US-International, en español: 76 lecciones que presentan el teclado fila por fila, un modo de texto por tiempo o por palabras y la opción de pegar tu propio texto. Un teclado grande en pantalla marca la próxima tecla y las manos muestran qué dedo usar.",
     description:
       "App Next.js 16 (App Router, export estático) en GitHub Pages, deployada con GitHub Actions. Corre solo en el cliente: el progreso se guarda en localStorage. La lógica pura (motor, lecciones, palabras, mapa del teclado y storage) vive en lib/ y se testea con Vitest sin React; un solo hook, useTypingGame, maneja el estado de la UI. Las tildes con teclas muertas y la ñ con AltGr se resuelven con un input oculto y los eventos input y compositionend, sin decodificar códigos de tecla. Usa listas de palabras propias en vez de las de Monkeytype (GPL), y todo escala desde una sola unidad de tamaño para que el teclado y las manos entren siempre en pantalla.",
-    stack: ["React/Next.js", "TypeScript", "Tailwind", "Vitest", "Testing Library", "pnpm", "GitHub Actions"],
+    stack: ["React/Next.js", "TypeScript", "Vitest", "Testing Library", "pnpm", "GitHub Actions"],
     githubUrl: "https://github.com/LorenGrz/MecanografiaGame",
     liveUrl: "https://lorengrz.github.io/landing-mecanografiagame/",
     status: "completed",
@@ -87,7 +86,6 @@ export const seedProjects = [
     stack: [
       "React/Next.js",
       "TypeScript",
-      "Tailwind",
       "Supabase",
       "PostgreSQL",
       "pnpm workspaces",
@@ -116,7 +114,6 @@ export const seedProjects = [
     stack: [
       "React/Next.js",
       "TypeScript",
-      "Tailwind",
       "Supabase",
       "AWS SageMaker",
       "FLUX.2",
@@ -177,7 +174,6 @@ export const seedProjects = [
     stack: [
       "Next.js",
       "TypeScript",
-      "Tailwind",
       "Python",
       "FastAPI",
       "MediaPipe",
@@ -274,7 +270,6 @@ export const seedProjects = [
       "AWS S3",
       "AWS Lightsail",
       "Docker",
-      "Tailwind",
     ],
     githubUrl: "https://github.com/LorenGrz/StudyQuest",
     liveUrl: "https://lorengrz.github.io/landing-studyquest/",
@@ -349,7 +344,7 @@ export const seedProjects = [
     summary: "App de pedidos estilo PedidosYa hecha en equipo: gestión de productos, órdenes y usuarios, con arquitectura por capas y flujo de pull requests como en un equipo profesional.",
     description:
       "Proyecto académico grupal con frontends SPA, backend REST, arquitectura por capas, flujo de PRs en GitHub y Docker.",
-    stack: ["React", "Svelte", "TypeScript", "Tailwind", "Kotlin", "Spring Boot", "Docker"],
+    stack: ["React", "Svelte", "TypeScript", "Kotlin", "Spring Boot", "Docker"],
     githubUrl: "https://github.com/LorenGrz/AlgoQuePedir",
     repositoryNote: "Proyecto académico grupal — UNSAM.",
     status: "completed",
