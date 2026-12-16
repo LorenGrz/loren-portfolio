@@ -117,7 +117,7 @@ export function ProjectIndex({ projects }: { projects: readonly Project[] }) {
                 </div>
                 <p className="pindex-summary">{project.summary}</p>
                 <div className="pindex-meta">
-                  <div className="flex min-w-0 flex-wrap gap-2">
+                  <div className="pindex-chips">
                     <StackChips chipClassName="bg-surface-variant px-2" stack={project.stack.slice(0, 3)} />
                   </div>
                   <div className="pindex-links">

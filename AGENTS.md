@@ -184,7 +184,8 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
 - Otros proyectos (`project-index.tsx`, 2026-12-15, reemplaza a la grilla de
   cards con "ver más"): una lista índice con todos los no destacados, del más
   nuevo al más viejo, una fila por proyecto (título, resumen de una línea
-  cortado, 3 chips de stack, año y `StatusPill` si está en progreso). Desde
+  cortado, hasta 3 chips de stack con los links siempre a su derecha en la
+  misma línea (el chip que no entra se cae entero, `.pindex-chips`), año y `StatusPill` si está en progreso). Desde
   `lg` con JS, un panel sticky a la derecha (`.pindex-frame`) muestra la
   imagen de la fila bajo el mouse o el foco del teclado, con crossfade CSS
   (`.pindex-frame-item[data-active]`), arranca en la primera; esa fila
