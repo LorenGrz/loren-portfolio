@@ -217,7 +217,10 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   llenan y solo la rama activa muestra su nombre, en vertical. Mide las
   secciones reales con `ResizeObserver`, así que se arma después de montar
   y es decorativo (`aria-hidden`). Se ve solo desde 1280px, donde el margen
-  tiene lugar; al fondo de la página completa el recorrido.
+  tiene lugar. El grafo llega hasta el fondo de la página: la última rama
+  (`feat/contacto`) se mergea ahí y su nombre sigue visible al final. En el
+  último tramo de scroll (`END_RAMP`, 0.7 viewport) HEAD se adelanta a la
+  línea del 55% para llegar a ese merge justo cuando la página no baja más.
 - Texto: siempre menos texto (regla de Loren, 2026-12-16). Nada de
   descripciones, leyendas ni notas decorativas: solo texto útil.
 - Skills: mantiene la organización en categorías (no bento); cada tecnología

@@ -20,6 +20,8 @@ const OFFSET = 28 // how far a branch runs from the trunk
 const CURVE = 48 // height of a fork or merge curve
 const INSET = 96 // fork below a section's top, merge above its bottom
 const COMMITS = 3 // commits drawn on each branch
+const END_GAP = 28 // the last merge sits this far above the bottom of the page
+const END_RAMP = 0.7 // over the last this-many viewports of scroll, HEAD speeds up to reach the end
 // HEAD sits at this fraction of the viewport height; the experience timeline grows to the same line.
 export const HEAD_LINE = 0.55
 
@@ -35,7 +37,8 @@ function measure(rail: HTMLElement): Geometry | null {
   if (!(host instanceof HTMLElement) || !first || !last) return null
   const docTop = (el: Element) => el.getBoundingClientRect().top + window.scrollY
   const top = docTop(first) - docTop(host)
-  const height = docTop(last) + last.offsetHeight - docTop(first)
+  // The graph runs to the bottom of the page, where the last branch merges.
+  const height = document.documentElement.scrollHeight - docTop(first) - END_GAP
   const branches: Branch[] = []
   SECTIONS.forEach((entry, i) => {
     const { id, branch } = entry
@@ -44,7 +47,7 @@ function measure(rail: HTMLElement): Geometry | null {
     const start = docTop(section) - docTop(first)
     const inset = Math.min(INSET, section.offsetHeight * 0.15)
     const fork = start + inset
-    const merge = start + section.offsetHeight - inset
+    const merge = i === SECTIONS.length - 1 ? height : start + section.offsetHeight - inset
     if (merge - fork < CURVE * 2 + 24) return
     const x = i % 2 === 0 ? TRUNK - OFFSET : TRUNK + OFFSET
     const span = merge - fork - CURVE * 2
@@ -124,7 +127,15 @@ export function ScrollGraph() {
     const el = rail.current
     const list = samples.current
     if (!el || list.length === 0) return null
-    const y = window.scrollY + window.innerHeight * HEAD_LINE - (el.getBoundingClientRect().top + window.scrollY)
+    const vh = window.innerHeight
+    const railTop = el.getBoundingClientRect().top + window.scrollY
+    const line = window.scrollY + vh * HEAD_LINE - railTop
+    // The bottom of the page never reaches the HEAD line, so over the last stretch of scroll HEAD
+    // pulls ahead of it, reaching the last merge exactly when the page can scroll no further.
+    const maxScroll = document.documentElement.scrollHeight - vh
+    const lineAtMax = maxScroll + vh * HEAD_LINE - railTop
+    const ramp = Math.min(1, Math.max(0, 1 - (maxScroll - window.scrollY) / (vh * END_RAMP)))
+    const y = line + ramp * Math.max(0, list[list.length - 1].y - lineAtMax)
     let lo = 0
     let hi = list.length - 1
     while (lo < hi) {
@@ -132,9 +143,7 @@ export function ScrollGraph() {
       if (list[mid].y < y) lo = mid + 1
       else hi = mid
     }
-    // At the bottom of the page the last sections can never reach the HEAD line: finish the route.
-    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
-    return atBottom ? list[list.length - 1].l : y <= 0 ? 0 : list[lo].l
+    return y <= 0 ? 0 : list[lo].l
   }
 
   // One tween from where HEAD is to `to`; a scroll mid-glide retargets it with an ease-out,
@@ -169,7 +178,9 @@ export function ScrollGraph() {
   useMotionValueEvent(length, "change", (l) => {
     const { y } = pointAt(l)
     setHeadY(Math.round(y / 4) * 4)
-    setActive(geometry ? geometry.branches.findIndex((b) => b.route && y >= b.fork && y <= b.merge) : -1)
+    setActive(geometry ? geometry.branches.findIndex(
+        (b, i, all) => b.route && y >= b.fork && (y <= b.merge || i === all.length - 1),
+      ) : -1)
   })
 
   // Measure the sections now and whenever the page changes height.
