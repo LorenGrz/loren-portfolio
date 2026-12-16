@@ -206,7 +206,7 @@ export default function Home() {
                   otros más.
                 </p>
                 <p>
-                  Fuera del código juego al básquet y a los videojuegos.
+                  Fuera del código juego al básquet y a los juegos de PC.
                 </p>
               </div>
               <div className="mt-6 rounded-xl border border-outline-variant bg-surface p-5">
