@@ -207,7 +207,11 @@ en Claude Design: https://claude.ai/artifact/1FMhf2NTbVFmeYEANoR8Tj (privado).
   sección es una rama `feat/...` que sale de master y vuelve con un merge. HEAD (el punto naranja) baja con el scroll (línea al 55% del
   viewport, con `useSpring`) siguiendo la rama de la sección en pantalla.
   Al abrir la página, HEAD baja una vez desde arriba del grafo hasta la
-  posición actual (1.6s; quieto con `prefers-reduced-motion`).
+  posición actual, cuando termina de cargar y el navegador ya restauró el
+  scroll o siguió el `#ancla` (1.2–2.4s según la distancia; un scroll en
+  medio redirige el recorrido sin frenarlo; quieto con `prefers-reduced-motion`).
+  La línea de Experiencia crece hasta la misma altura (`HEAD_LINE`, 55%), así
+  que su punta y HEAD quedan alineados.
   El recorrido detrás de HEAD se pinta de naranja, los commits que pasó se
   llenan y solo la rama activa muestra su nombre, en vertical. Mide las
   secciones reales con `ResizeObserver`, así que se arma después de montar
