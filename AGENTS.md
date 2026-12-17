@@ -48,8 +48,8 @@ client-side sobre HTML/JS estáticos.
   y pushear a `master`. No hay carga dinámica ni base de datos real en runtime.
 - Imágenes: `ContentCreator` y `HumanDetector` usan capturas reales en
   `public/` y Disfrazate su portada (`public/disfrazate-cover.jpg`); los 3
-  juegos (Anotador de truco, ImpostorGame, MecanografiaGame) usan una captura
-  real del juego compuesta a 1200x800 en `public/<id>-cover.jpg` (los de
+  juegos (Anotador de truco, ImpostorGame, MecanografiaGame) y CuboTimer
+  usan una captura real compuesta a 1200x800 en `public/<id>-cover.jpg` (los de
   celular, en un marco inclinado sobre la misma captura desenfocada; las
   capturas salen de sus landings). Prioria y StudyQuest (2026-12-16) usan
   una captura real de su app en un celular inclinado, 1600x1000 sobre un
