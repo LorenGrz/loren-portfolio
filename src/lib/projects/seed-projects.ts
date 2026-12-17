@@ -2,6 +2,28 @@ import { Project } from "./project";
 
 export const seedProjects = [
   new Project({
+    id: "cubotimer",
+    title: "CuboTimer",
+    slug: "cubotimer",
+    summary:
+      "Resuelve tomar el tiempo al armar el cubo Rubik, de 2x2 a 7x7: se mantiene apretado medio segundo, se suelta y arranca. Muestra el scramble, las caras del cubo mezclado y los promedios ao5, ao12 y ao100 con la regla de la WCA. Se instala en el celular y anda sin conexión.",
+    description:
+      "App Next.js 16 con export estático en GitHub Pages, sin backend: los tiempos de cada cubo y la configuración viven en localStorage. El timer es una máquina de estados pura (reposo, apretado, listo, inspección, corriendo) con el reloj inyectado, testeada sin React. El scramble se aplica a un modelo de cubo NxN de stickers con posición y normal, que gira capas internas y dibuja las seis caras en cruz. Los promedios siguen la regla de la WCA: sacan el mejor y el peor, y más de un DNF da DNF. Casi sin texto en pantalla: el estado se lee por el color y el tamaño del número, con animaciones en CSS. Service worker escrito a mano, tests en Vitest y Testing Library.",
+    stack: ["React/Next.js", "TypeScript", "Service Worker", "Vitest", "Testing Library", "pnpm"],
+    githubUrl: "https://github.com/LorenGrz/CuboTimer",
+    liveUrl: "https://lorengrz.github.io/landing-cubotimer/",
+    status: "completed",
+    featured: false,
+    images: [
+      {
+        url: "/cubotimer-cover.jpg",
+        alt: "Celular con CuboTimer en un 3x3: el scramble arriba, 12.41 en el centro y abajo la cruz del cubo mezclado con single, ao5 y ao12.",
+      },
+    ],
+    createdAt: new Date("2026-12-17T00:00:00.000Z").toISOString(),
+    updatedAt: new Date("2026-12-17T00:00:00.000Z").toISOString(),
+  }),
+  new Project({
     id: "anotadortruco",
     title: "Anotador de truco",
     slug: "anotadortruco",
